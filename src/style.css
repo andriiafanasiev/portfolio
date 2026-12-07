@@ -34,8 +34,9 @@
   .fan .phone { position: absolute; left: 50%; top: 50%; width: 230px; margin: -250px 0 0 -115px; }
 }
 
-.chip { @apply rounded-full border border-ink/15 bg-card px-4 py-2.5 text-sm font-medium whitespace-nowrap transition-colors; }
-.chip[aria-pressed="true"], .peer:checked + .chip { @apply border-ink bg-ink text-white; }
+.chip { @apply inline-block cursor-pointer rounded-full border border-ink/15 bg-card px-4 py-2.5 text-sm font-medium whitespace-nowrap transition-colors; }
+.chip:hover { @apply border-violet; }
+.chip[aria-pressed="true"], .peer:checked + .chip { @apply border-violet bg-violet text-white; }
 .peer:focus-visible + .chip { outline: 2px solid var(--color-violet); outline-offset: 2px; }
 .field { @apply w-full rounded-2xl border border-ink/12 bg-card px-4 py-3.5 outline-none transition-colors; }
 .field:focus { @apply border-violet; }
