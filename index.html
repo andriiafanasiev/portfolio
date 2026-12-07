@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Андрій, сайти для бізнесу</title>
+  <meta name="description" content="Роблю сайти для салонів, кав'ярень, клінік і виробництв: з онлайн-записом, кошиком або калькулятором ціни. Від 8 000 гривень, запуск за 1–5 тижнів." />
+  <meta name="theme-color" content="#eef0f3" />
+  <meta property="og:title" content="Андрій, сайти для бізнесу" />
+  <meta property="og:description" content="Сайти з онлайн-записом, кошиком і калькулятором ціни. Подивіться роботи і напишіть у Telegram." />
+  <meta property="og:image" content="https://andriiafanasiev.github.io/portfolio/shots/lunaria-desktop.webp" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%23121a3a'/><rect x='9' y='7' width='14' height='18' rx='3' fill='none' stroke='%235b3df5' stroke-width='2.5'/></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300..700&display=swap" rel="stylesheet" />
+  <script>document.documentElement.classList.add('js')</script>
+  <script type="module" src="/src/main.js"></script>
+</head>
+<body>
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-card focus:px-4 focus:py-2">Перейти до змісту</a>
+
+  <header data-header class="fixed inset-x-0 top-0 z-50">
+    <div class="mx-auto flex max-w-[1400px] items-center justify-between gap-4 px-5 py-3.5 lg:px-8">
+      <a href="./" class="relative z-10 flex items-center gap-2.5 font-semibold">
+        <span class="grid size-9 place-items-center rounded-xl bg-ink text-white" aria-hidden="true">А</span>
+        <span>Андрій<span class="block text-xs font-normal opacity-60">сайти для бізнесу</span></span>
+      </a>
+      <nav class="hidden lg:block" aria-label="Головне меню">
+        <ul class="flex items-center gap-8 text-sm">
+          <li><a class="hover:text-violet" href="#work">Роботи</a></li>
+          <li><a class="hover:text-violet" href="#prices">Ціни</a></li>
+          <li><a class="hover:text-violet" href="#process">Як працюю</a></li>
+          <li><a class="hover:text-violet" href="#faq">Питання</a></li>
+        </ul>
+      </nav>
+      <div class="relative z-10 flex items-center gap-2">
+        <a href="https://t.me/Andyxax" target="_blank" rel="noopener" class="hidden items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-violet sm:flex" data-magnetic>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3l-3.3 15.6c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.2-8.3c.4-.4-.1-.6-.6-.2L6 13.4l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6L20.5 2.9c.9-.3 1.7.2 1.4 1.4z"/></svg>
+          Написати в Telegram
+        </a>
+        <button type="button" data-menu-btn aria-expanded="false" aria-controls="menu" aria-label="Відкрити меню" class="grid size-11 place-items-center rounded-full border border-current/25 lg:hidden">
+          <span class="grid gap-1.5"><span class="bar block h-0.5 w-5 bg-current"></span><span class="bar block h-0.5 w-5 bg-current"></span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="menu" data-menu class="fixed inset-0 z-40 flex flex-col bg-ink px-5 pb-8 pt-24 text-white lg:hidden">
+    <ul class="space-y-1 text-[11vw] font-semibold leading-[1.15] tracking-tight">
+      <li class="overflow-hidden"><a href="#work" class="block" data-menu-item>Роботи</a></li>
+      <li class="overflow-hidden"><a href="#prices" class="block" data-menu-item>Ціни</a></li>
+      <li class="overflow-hidden"><a href="#process" class="block" data-menu-item>Як працюю</a></li>
+      <li class="overflow-hidden"><a href="#contact" class="block" data-menu-item>Написати</a></li>
+    </ul>
+    <div class="mt-auto grid gap-1 text-white/70">
+      <a href="https://t.me/Andyxax" class="text-xl text-white">Telegram @Andyxax</a>
+      <a href="tel:+380964309302">+380 96 430 93 02</a>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- Hero -->
+    <section data-hero class="overflow-hidden pb-16 pt-28 md:pt-36 lg:pb-10">
+      <div class="mx-auto max-w-[1400px] px-5 lg:px-8">
+        <h1 data-split="load" class="max-w-5xl text-[clamp(2.7rem,8.4vw,7.4rem)] font-semibold leading-[0.95]">Сайти, з яких клієнти записуються, замовляють і дзвонять</h1>
+        <div class="mt-8 grid gap-6 md:grid-cols-[1fr_auto] md:items-end">
+          <p class="max-w-xl text-lg leading-relaxed text-ink/70">Я Андрій, fullstack-розробник. Роблю сайти для салонів, кав'ярень, клінік і виробництв: з онлайн-записом, кошиком або калькулятором ціни. Усе зручно з телефона, заявки приходять вам у Telegram.</p>
+          <div class="flex flex-wrap gap-2">
+            <a href="#work" class="rounded-full bg-violet px-6 py-4 font-medium text-white" data-magnetic>Подивитися роботи</a>
+            <a href="#contact" class="rounded-full border border-ink/20 px-6 py-4 font-medium hover:bg-card">Обговорити проєкт</a>
+          </div>
+        </div>
+      </div>
+      <div id="fan" class="fan row-track mt-14 gap-3 px-5 pb-4 lg:mx-auto lg:mt-6 lg:max-w-[1400px] lg:overflow-visible"></div>
+    </section>
+
+    <!-- Facts -->
+    <section aria-label="Коротко про умови" class="mx-auto max-w-[1400px] px-5 lg:px-8">
+      <dl class="grid grid-cols-2 gap-px overflow-hidden rounded-[28px] bg-ink/10 md:grid-cols-4">
+        <div class="bg-card p-5 md:p-7"><dt class="text-sm text-ink/60">Ціна</dt><dd class="mt-2 text-2xl font-semibold md:text-3xl">від 8 000 ₴</dd></div>
+        <div class="bg-card p-5 md:p-7"><dt class="text-sm text-ink/60">Терміни</dt><dd class="mt-2 text-2xl font-semibold md:text-3xl">1–5 тижнів</dd></div>
+        <div class="bg-card p-5 md:p-7"><dt class="text-sm text-ink/60">Оплата</dt><dd class="mt-2 text-2xl font-semibold md:text-3xl">50/50</dd></div>
+        <div class="bg-card p-5 md:p-7"><dt class="text-sm text-ink/60">Після запуску</dt><dd class="mt-2 text-2xl font-semibold md:text-3xl">місяць правок</dd></div>
+      </dl>
+    </section>
+
+    <!-- Work -->
+    <section id="work" class="mx-auto max-w-[1400px] px-5 pt-20 md:pt-32 lg:px-8">
+      <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+        <h2 data-split class="text-[clamp(2.4rem,6vw,5rem)] font-semibold leading-[0.95]">Роботи</h2>
+        <p class="max-w-md text-ink/65">Усі сайти живі: відкрийте з телефона і спробуйте записатися, зібрати кошик чи порахувати вікно.</p>
+      </div>
+      <div id="cases" class="mt-10"></div>
+    </section>
+
+    <!-- Prices -->
+    <section id="prices" class="mx-auto max-w-[1400px] px-5 pt-20 md:pt-32 lg:px-8">
+      <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+        <h2 data-split class="text-[clamp(2.4rem,6vw,5rem)] font-semibold leading-[0.95]">Скільки коштує</h2>
+        <p class="max-w-md text-ink/65">Точну ціну назву після короткої розмови. Тут орієнтири, щоб ви розуміли порядок цифр.</p>
+      </div>
+      <div id="packages" class="mt-10 grid gap-3 md:grid-cols-3"></div>
+    </section>
+
+    <!-- Process -->
+    <section id="process" class="mx-auto max-w-[1400px] px-5 pt-20 md:pt-32 lg:px-8">
+      <h2 data-split class="text-[clamp(2.4rem,6vw,5rem)] font-semibold leading-[0.95]">Як ми працюватимемо</h2>
+      <ol id="steps" class="mt-10 border-b border-ink/12"></ol>
+    </section>
+
+    <!-- Bots -->
+    <section class="mx-auto max-w-[1400px] px-5 pt-20 md:pt-32 lg:px-8">
+      <div class="grid items-center gap-8 overflow-hidden rounded-[28px] bg-lilac p-6 md:grid-cols-2 md:p-12">
+        <div>
+          <h2 class="text-[clamp(2rem,4.4vw,3.4rem)] font-semibold leading-[1]">Ще роблю Telegram-ботів для запису</h2>
+          <p class="mt-4 max-w-md text-ink/75">Бот приймає записи, нагадує клієнтам про візит і відповідає на часті питання. Можна разом із сайтом, тоді заявки з обох місць падають в одну таблицю.</p>
+          <div class="mt-8 flex flex-wrap gap-2">
+            <a href="https://t.me/lira_booking_bot" target="_blank" rel="noopener" class="rounded-full bg-ink px-6 py-3.5 text-sm font-medium text-white">Спробувати демо-бота</a>
+            <a href="https://telegram-bots-landing-olive.vercel.app" target="_blank" rel="noopener" class="rounded-full border border-ink/25 px-6 py-3.5 text-sm font-medium">Детальніше про ботів</a>
+          </div>
+        </div>
+        <div class="grid gap-2 justify-self-center md:justify-self-end" aria-hidden="true">
+          <p class="max-w-[260px] justify-self-start rounded-2xl rounded-bl-md bg-card px-4 py-3 text-sm">Привіт! Я бот Студії Ліра. Оберіть послугу 💅</p>
+          <p class="justify-self-start rounded-2xl rounded-bl-md bg-card px-4 py-3 text-sm">Манікюр з покриттям, 750 ₴</p>
+          <p class="max-w-[260px] justify-self-end rounded-2xl rounded-br-md bg-violet px-4 py-3 text-sm text-white">Четвер, 18:00</p>
+          <p class="max-w-[260px] justify-self-start rounded-2xl rounded-bl-md bg-card px-4 py-3 text-sm">Записала вас! Нагадаю за день до візиту.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="mx-auto max-w-[1400px] px-5 pt-20 md:pt-32 lg:px-8">
+      <div class="grid gap-8 lg:grid-cols-[1fr_1.6fr]">
+        <h2 data-split class="text-[clamp(2.4rem,6vw,5rem)] font-semibold leading-[0.95]">Питання</h2>
+        <div id="faq-list" data-accordion class="divide-y divide-ink/12 border-y border-ink/12"></div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="px-2 pb-2 pt-20 md:pt-32 lg:px-3 lg:pb-3">
+      <div class="mx-auto grid max-w-[1400px] grid-cols-1 gap-10 rounded-[28px] bg-ink px-5 py-12 text-white md:py-20 lg:grid-cols-2 lg:gap-16 lg:px-14">
+        <div>
+          <h2 data-split class="text-[clamp(2.4rem,6vw,5rem)] font-semibold leading-[0.95]">Розкажіть про свій бізнес</h2>
+          <p class="mt-5 max-w-md text-white/70">Оберіть кілька пунктів, і я отримаю готовий опис у Telegram. Відповідаю протягом дня.</p>
+          <dl class="mt-10 grid gap-5 text-lg">
+            <div><dt class="text-sm text-white/50">Telegram</dt><dd><a href="https://t.me/Andyxax" class="hover:text-lilac">@Andyxax</a></dd></div>
+            <div><dt class="text-sm text-white/50">Телефон</dt><dd><a href="tel:+380964309302" class="hover:text-lilac">+380 96 430 93 02</a></dd></div>
+            <div><dt class="text-sm text-white/50">Threads та Instagram</dt><dd><a href="https://www.threads.net/@pechenkoandrii" target="_blank" rel="noopener" class="hover:text-lilac">@pechenkoandrii</a></dd></div>
+          </dl>
+        </div>
+        <form id="brief" class="grid content-start gap-6 rounded-[22px] bg-white/5 p-5 md:p-7">
+          <fieldset>
+            <legend class="text-sm font-medium">Що потрібно</legend>
+            <div class="mt-3 flex flex-wrap gap-2 text-ink">
+              <label><input class="peer sr-only" type="radio" name="type" value="Лендінг" /><span class="chip">Лендінг</span></label>
+              <label><input class="peer sr-only" type="radio" name="type" value="Сайт з кількома сторінками" checked /><span class="chip">Кілька сторінок</span></label>
+              <label><input class="peer sr-only" type="radio" name="type" value="Сайт із записом або магазином" /><span class="chip">Запис або магазин</span></label>
+              <label><input class="peer sr-only" type="radio" name="type" value="Ще не знаю" /><span class="chip">Ще не знаю</span></label>
+            </div>
+          </fieldset>
+          <label class="grid gap-2 text-sm font-medium">Чим займаєтесь<input class="field text-ink" name="business" placeholder="Наприклад, барбершоп на Оболоні" /></label>
+          <fieldset>
+            <legend class="text-sm font-medium">Коли потрібен сайт</legend>
+            <div class="mt-3 flex flex-wrap gap-2 text-ink">
+              <label><input class="peer sr-only" type="radio" name="when" value="За тиждень-два" /><span class="chip">Терміново</span></label>
+              <label><input class="peer sr-only" type="radio" name="when" value="Протягом місяця" checked /><span class="chip">Протягом місяця</span></label>
+              <label><input class="peer sr-only" type="radio" name="when" value="Не горить" /><span class="chip">Не горить</span></label>
+            </div>
+          </fieldset>
+          <label class="grid gap-2 text-sm font-medium">Що ще важливо, за бажанням<textarea class="field min-h-24 text-ink" name="note" placeholder="Є логотип, хочу онлайн-запис"></textarea></label>
+          <div class="rounded-2xl bg-white/10 p-4">
+            <p class="text-xs text-white/50">Повідомлення</p>
+            <p id="brief-text" class="mt-1 text-[15px] leading-relaxed" aria-live="polite"></p>
+          </div>
+          <button class="rounded-full bg-violet px-7 py-4 font-medium text-white transition-colors hover:bg-white hover:text-ink">Скопіювати і відкрити Telegram</button>
+          <p id="brief-status" class="text-sm text-lilac" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mx-auto flex max-w-[1400px] flex-col justify-between gap-3 px-5 pb-24 pt-8 text-sm text-ink/55 sm:flex-row md:pb-8 lg:px-8">
+    <p>© <span data-year></span> Андрій. Сайти для бізнесу.</p>
+    <p><a href="https://github.com/andriiafanasiev" class="hover:text-ink">GitHub</a></p>
+  </footer>
+
+  <a href="https://t.me/Andyxax" target="_blank" rel="noopener" data-sticky-cta="#contact" class="fixed inset-x-3 bottom-3 z-30 flex items-center justify-between rounded-full bg-ink py-2 pl-6 pr-2 font-medium text-white shadow-[0_20px_40px_-10px_rgb(18_26_58/.5)] sm:hidden">
+    Написати в Telegram
+    <span class="grid size-11 place-items-center rounded-full bg-violet"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 3l6 6-6 6"/></svg></span>
+  </a>
+</body>
+</html>
