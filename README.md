@@ -18,7 +18,7 @@ The page follows the [taste-skill](https://github.com/leonxlnx/taste-skill) desi
 
 ## Screenshots
 
-`shots/` is generated, not drawn: `tools/shots.mjs` opens each live site in Playwright and saves WebP screenshots. The `Update screenshots` workflow runs it whenever the script changes, or by hand from the Actions tab, and commits the result.
+`shots/` is generated, not drawn: `tools/shots.mjs` opens each live site in Playwright and saves WebP screenshots. The `Update screenshots` workflow runs it whenever the script changes, or by hand from the Actions tab, and commits the result. Its commit is made with the workflow token, so it does not start a deploy by itself: run `Deploy to GitHub Pages` from the Actions tab (or push anything) to publish the new shots.
 
 ```bash
 npm i --no-save playwright sharp && npx playwright install chromium
