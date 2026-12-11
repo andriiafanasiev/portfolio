@@ -29,7 +29,7 @@ await mkdir('shots', { recursive: true });
 const browser = await chromium.launch();
 for (const [name, site, section, device] of SHOTS) {
   const { width, ...opts } = DEVICES[device];
-  const ctx = await browser.newContext({ ...opts, reducedMotion: 'reduce' });
+  const ctx = await browser.newContext({ ...opts, reducedMotion: 'reduce', colorScheme: 'light', locale: 'uk-UA', timezoneId: 'Europe/Kyiv' });
   const page = await ctx.newPage();
   await page.goto(`${BASE}/${site}/`, { waitUntil: 'networkidle' });
   await page.evaluate(() => document.fonts.ready);
