@@ -1,0 +1,30 @@
+name: Update screenshots
+
+# Takes fresh screenshots of the live sites and commits them to shots/.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [tools/shots.mjs, .github/workflows/shots.yml]
+
+permissions:
+  contents: write
+
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm i --no-save playwright sharp
+      - run: npx playwright install --with-deps chromium
+      - run: node tools/shots.mjs
+      - name: Commit the screenshots
+        run: |
+          git config user.name andriiafanasiev
+          git config user.email andreynoobroo@gmail.com
+          git add shots
+          git diff --cached --quiet || git commit -m "update screenshots of the reworked sites"
+          git push

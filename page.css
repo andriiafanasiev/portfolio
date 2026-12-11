@@ -1,0 +1,11 @@
+/* page CSS: only what the kit leaves to the page */
+.packages .rows__name small { display: block; font-weight: 400; color: var(--muted); font-size: 16px; line-height: 24px; margin-top: var(--s-1); }
+.packages .rows__value { white-space: nowrap; }
+.hero__media > img { object-fit: cover; object-position: 50% 0%; }
+/* screenshots are shown from their top edge: the first screen of each site */
+.tile__media > img, .side-shot > img, .close__media > img, .mo-pc__visual > img { object-position: 50% 0%; }
+.tile--phone { --tile-ratio: 4 / 5; }
+.side-shot { aspect-ratio: 16 / 10; }
+@media (min-width: 640px) and (max-width: 1023px) { #work .grid > .tile.span-4 { grid-column: auto / span 4; } #work .grid > .tile.span-6 { grid-column: auto / span 6; } }
+@media (max-width: 639px) { #work .tile > p { display: none; } }
+@media (max-width: 639px) { #prices .side-shot { display: none; } }
