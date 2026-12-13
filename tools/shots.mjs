@@ -28,7 +28,8 @@ for (const [name, site, section, device] of SHOTS) {
   const { width, ...opts } = DEVICES[device];
   const ctx = await browser.newContext({ ...opts, reducedMotion: 'reduce', colorScheme: 'light', locale: 'en-US', timezoneId: 'Europe/Kyiv' });
   const page = await ctx.newPage();
-  await page.goto(`${BASE}/${site}/?lang=en`, { waitUntil: 'networkidle' });
+  // a fresh query string, so a just-deployed site is not served from the Pages cache
+  await page.goto(`${BASE}/${site}/?lang=en&v=${Date.now()}`, { waitUntil: 'networkidle' });
   await page.evaluate(() => document.fonts.ready);
   // the hero photo is the first thing in every shot: wait until it is decoded, not just requested
   await page.evaluate(() => Promise.all([...document.querySelectorAll('img[fetchpriority="high"]')].map((i) => i.decode().catch(() => {}))));
