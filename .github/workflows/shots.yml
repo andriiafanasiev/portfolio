@@ -1,6 +1,6 @@
 name: Update screenshots
 
-# Takes fresh screenshots of the live sites and commits them to shots/.
+# Takes fresh screenshots of the live sites and commits them to public/shots/.
 on:
   workflow_dispatch:
   push:
@@ -25,6 +25,6 @@ jobs:
         run: |
           git config user.name andriiafanasiev
           git config user.email andreynoobroo@gmail.com
-          git add shots
+          git add public/shots
           git diff --cached --quiet || git commit -m "update screenshots of the reworked sites"
           git push
