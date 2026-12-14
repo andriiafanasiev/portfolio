@@ -1,20 +1,20 @@
 <!doctype html>
-<html lang="en">
+<html lang="uk">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Andrii Afanasiev · Websites and Telegram bots for small businesses</title>
-    <meta name="description" content="Frontend developer from Ukraine. I design and build websites and Telegram bots for salons, cafes, clinics and local manufacturers. Landing pages in 1–2 weeks." />
+    <title>Андрій Левченко · Сайти і Telegram-боти для малого бізнесу</title>
+    <meta name="description" content="Фронтенд-розробник з України. Роблю сайти і Telegram-ботів для салонів, кавʼярень, клінік і виробників. Лендінг за 1–2 тижні." />
     <meta name="theme-color" content="#eef0f6" />
-    <meta property="og:title" content="Andrii Afanasiev · Websites for small businesses" />
-    <meta property="og:description" content="Landing pages, booking sites and Telegram bots, designed and built by one person." />
-    <meta property="og:image" content="https://andriiafanasiev.github.io/portfolio/shots/lunaria-desktop.webp" />
+    <meta property="og:title" content="Андрій Левченко · Сайти для малого бізнесу" />
+    <meta property="og:description" content="Лендінги, сайти із записом і Telegram-боти від однієї людини." />
+    <meta property="og:image" content="https://andriiafanasiev.github.io/portfolio/shots/pinka-desktop.webp" />
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-    <link rel="preload" as="image" href="./shots/lunaria-mobile.webp" type="image/webp" />
+    <link rel="preload" as="image" href="./shots/pinka-mobile.webp" type="image/webp" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@500;600;700;800&family=Wix+Madefor+Text:wght@400;500;600&display=swap" rel="stylesheet" />
-    <script>document.documentElement.classList.add('js')</script>
+    <script>document.documentElement.classList.add('js', 'i18n-pending'); setTimeout(() => document.documentElement.classList.remove('i18n-pending'), 1500)</script>
     <script type="module" src="/src/main.js"></script>
   </head>
   <body class="bg-paper font-sans text-ink antialiased">
@@ -22,9 +22,9 @@
 
     <header data-header class="fixed inset-x-0 top-0 z-50">
       <div class="mx-auto flex h-18 max-w-[1440px] items-center justify-between gap-6 px-5 lg:h-20 lg:px-10">
-        <a href="#top" class="flex items-center gap-3" aria-label="Andrii Afanasiev, home" data-t-attr="aria-label:logo.label">
-          <svg class="size-10" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#3048ff" /><path d="M7.5 30 15 10h3.2L25.7 30M17.3 30l7.5-20H28l7.5 20" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round" /><path d="M11 22.5h19.5" stroke="#fff" stroke-width="3" /></svg>
-          <span class="hidden font-display text-[17px] font-bold leading-tight sm:block" data-t="logo.name">Andrii Afanasiev</span>
+        <a href="#top" class="flex items-center gap-3" aria-label="Andrii Levchenko, home" data-t-attr="aria-label:logo.label">
+          <svg class="size-10" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#3048ff" /><path d="M6.5 30 14 10h3.2l7.5 20M10.2 23h10.8M28.5 10v20h6.5" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round" /></svg>
+          <span class="hidden font-display text-[17px] font-bold leading-tight sm:block" data-t="logo.name">Andrii Levchenko</span>
         </a>
         <nav class="hidden items-center gap-8 text-[15px] font-medium lg:flex" aria-label="Main">
           <a class="nav-link" href="#work" data-t="nav.work">Work</a>
@@ -62,7 +62,7 @@
           <div class="lg:col-span-6">
             <p class="hero-in flex items-center gap-2.5 text-[15px] font-medium text-ink/70"><span class="relative flex size-2.5"><span class="absolute inset-0 animate-ping rounded-full bg-[#2fbf71] opacity-60"></span><span class="size-2.5 rounded-full bg-[#2fbf71]"></span></span><span data-t="hero.status">Open for new projects</span></p>
             <h1 data-split="load" class="mt-6 font-display text-[clamp(2.8rem,6.4vw,6rem)] font-extrabold leading-[0.98] tracking-[-0.035em]" data-t="hero.title">Websites and Telegram bots for small businesses</h1>
-            <p class="hero-in mt-7 max-w-lg text-lg leading-relaxed text-ink/70" data-t="hero.lead">I'm Andrii, a frontend developer from Ukraine. I design and build every site myself, from the first sketch to launch. You get a fixed price the same day you send a brief.</p>
+            <p class="hero-in mt-7 max-w-lg text-lg leading-relaxed text-ink/70" data-t="hero.lead">I'm Andrii Levchenko, a frontend developer from Ukraine. I design and build every site myself, from the first sketch to launch. You get a fixed price the same day you send a brief.</p>
             <div class="hero-in mt-9 flex flex-wrap gap-3">
               <a href="https://t.me/Andyxax" target="_blank" rel="noopener" class="btn btn-blue" data-magnetic data-t="cta.tg">Message on Telegram</a>
               <a href="#work" class="btn btn-line" data-t="cta.work">See the work</a>
@@ -77,14 +77,23 @@
         </div>
       </section>
 
-      <!-- Work -->
-      <section id="work" class="pb-12" aria-labelledby="work-title">
+      <!-- Work: a sticky list of names, the stage takes each site's colours as it scrolls by -->
+      <section id="work" aria-labelledby="work-title">
         <div class="mx-auto max-w-[1440px] px-5 lg:px-10">
           <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
             <h2 id="work-title" data-split class="font-display text-[clamp(2.4rem,5.4vw,5rem)] font-extrabold leading-[1] tracking-[-0.03em] lg:col-span-7" data-t="work.title">Five recent sites</h2>
             <p class="max-w-md self-end text-ink/65 lg:col-span-4 lg:col-start-9" data-t="work.lead">Concept sites I designed and built for fictional local businesses. Each one is live, so open it on your phone.</p>
           </div>
-          <div class="mt-14 grid gap-6" data-cases></div>
+        </div>
+        <div class="px-3 pt-14 lg:px-4">
+          <div class="stage rounded-[36px]" data-stage>
+            <div class="mx-auto grid max-w-[1440px] grid-cols-1 px-5 lg:grid-cols-12 lg:gap-8 lg:px-10">
+              <nav class="hidden lg:col-span-4 lg:block" aria-label="Projects" data-t-attr="aria-label:work.nav">
+                <ol class="sticky top-0 flex h-screen flex-col justify-center gap-1" data-case-nav></ol>
+              </nav>
+              <div class="lg:col-span-8" data-cases></div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -148,13 +157,13 @@
               <li><a class="contact-row" href="https://github.com/andriiafanasiev" target="_blank" rel="noopener"><span>GitHub</span><span>andriiafanasiev</span></a></li>
             </ul>
           </div>
-          <svg class="pointer-events-none absolute -bottom-24 -right-16 w-[520px] opacity-15 md:w-[760px]" viewBox="0 0 40 40" aria-hidden="true"><path d="M7.5 30 15 10h3.2L25.7 30M17.3 30l7.5-20H28l7.5 20" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" /><path d="M11 22.5h19.5" stroke="#fff" stroke-width="2" /></svg>
+          <svg class="pointer-events-none absolute -bottom-24 -right-16 w-[520px] opacity-15 md:w-[760px]" viewBox="0 0 40 40" aria-hidden="true"><path d="M6.5 30 14 10h3.2l7.5 20M10.2 23h10.8M28.5 10v20h6.5" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" /></svg>
         </div>
       </section>
     </main>
 
     <footer class="mx-auto flex max-w-[1440px] flex-col gap-4 px-5 py-8 text-sm text-ink/55 md:flex-row md:items-center md:justify-between lg:px-10">
-      <p>© <span data-year>2026</span> <span data-t="logo.name">Andrii Afanasiev</span>. <span data-t="footer.note">The sites above are demo projects for fictional businesses, photos on them from Unsplash.</span></p>
+      <p>© <span data-year>2026</span> <span data-t="logo.name">Andrii Levchenko</span>. <span data-t="footer.note">The sites above are demo projects for fictional businesses, photos on them from Unsplash.</span></p>
       <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="uk">UA</button></div>
     </footer>
 

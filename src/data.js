@@ -1,16 +1,16 @@
 // The five demo sites shown in the Work section, in English and Ukrainian.
 export const cases = [
   {
-    key: 'lunaria',
-    repo: 'lunaria-beauty',
-    name: 'Lunaria',
-    niche: { en: 'Beauty salon, Kyiv', uk: 'Салон краси, Київ' },
+    key: 'pinka',
+    repo: 'pinka-coffee',
+    name: 'Pinka',
+    niche: { en: 'Coffee shop, Podil', uk: 'Кавʼярня, Поділ' },
     text: {
-      en: 'A calm night palette for a salon that sells evenings out. Prices sit next to photos of real work, and booking takes four taps.',
-      uk: 'Спокійна нічна палітра для салону, куди йдуть перед вечором. Ціни поруч із фото робіт, запис за чотири дотики.',
+      en: 'Loud pink and chunky type for a neighbourhood cafe. Guests build their drink, see the price and skip the queue.',
+      uk: 'Гучний рожевий і масивний шрифт для кавʼярні біля дому. Гість збирає напій, бачить ціну і забирає без черги.',
     },
-    features: { en: ['4-step online booking', 'Price list with tabs', 'Team of masters'], uk: ['Запис у 4 кроки', 'Прайс з вкладками', 'Команда майстрів'] },
-    bg: '#11141c', fg: '#eceef1', accent: '#d6b98c',
+    features: { en: ['Drink builder', 'Live "open now" status', 'Menu with tabs'], uk: ['Конструктор напою', 'Статус «відчинено» наживо', 'Меню з вкладками'] },
+    bg: '#ffc4d4', fg: '#2b1712', accent: '#ff4f8b',
   },
   {
     key: 'winery',
@@ -23,6 +23,18 @@ export const cases = [
     },
     features: { en: ['Wine shelf with cart', 'Tasting booking', 'A year in the vineyard'], uk: ['Полиця вин з кошиком', 'Бронювання дегустацій', 'Рік на виноградниках'] },
     bg: '#1f1916', fg: '#f3efe8', accent: '#c49a5a',
+  },
+  {
+    key: 'lunaria',
+    repo: 'lunaria-beauty',
+    name: 'Lunaria',
+    niche: { en: 'Beauty salon, Kyiv', uk: 'Салон краси, Київ' },
+    text: {
+      en: 'A calm night palette for a salon that sells evenings out. Prices sit next to photos of real work, and booking takes four taps.',
+      uk: 'Спокійна нічна палітра для салону, куди йдуть перед вечором. Ціни поруч із фото робіт, запис за чотири дотики.',
+    },
+    features: { en: ['4-step online booking', 'Price list with tabs', 'Team of masters'], uk: ['Запис у 4 кроки', 'Прайс з вкладками', 'Команда майстрів'] },
+    bg: '#11141c', fg: '#eceef1', accent: '#d6b98c',
   },
   {
     key: 'tsvit',
@@ -47,18 +59,6 @@ export const cases = [
     },
     features: { en: ['Price calculator', 'Profile comparison', 'Measurement request'], uk: ['Калькулятор ціни', 'Порівняння профілів', 'Заявка на замір'] },
     bg: '#16181b', fg: '#e8e8e5', accent: '#ffcc2b',
-  },
-  {
-    key: 'pinka',
-    repo: 'pinka-coffee',
-    name: 'Pinka',
-    niche: { en: 'Coffee shop, Podil', uk: 'Кавʼярня, Поділ' },
-    text: {
-      en: 'Loud pink and chunky type for a neighbourhood cafe. Guests build their drink, see the price and skip the queue.',
-      uk: 'Гучний рожевий і масивний шрифт для кавʼярні біля дому. Гість збирає напій, бачить ціну і забирає без черги.',
-    },
-    features: { en: ['Drink builder', 'Live "open now" status', 'Menu with tabs'], uk: ['Конструктор напою', 'Статус «відчинено» наживо', 'Меню з вкладками'] },
-    bg: '#ffc4d4', fg: '#2b1712', accent: '#ff4f8b',
   },
 ];
 

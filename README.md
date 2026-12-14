@@ -1,10 +1,10 @@
 # Portfolio
 
-Personal site of Andrii Afanasiev, frontend developer: websites and Telegram bots for small businesses.
+Personal site of Andrii Levchenko, frontend developer: websites and Telegram bots for small businesses.
 
 **Live:** https://andriiafanasiev.github.io/portfolio/
 
-English by default with a Ukrainian switch (`?lang=uk` or the EN / UA toggle). Prices show in dollars in English and in hryvnias in Ukrainian.
+Ukrainian by default with an English switch (`?lang=en` or the EN / UA toggle). Prices show in dollars in English and in hryvnias in Ukrainian.
 
 ## Sections
 
