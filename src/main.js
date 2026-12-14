@@ -8,6 +8,10 @@ import { initMotion, gsap, reduced } from './lib/motion.js';
 applyDict(uk);
 const L = (en, ukText) => (lang === 'uk' ? ukText : en);
 const shot = (name) => `./shots/${name}.webp`;
+
+// An iPhone: bezel, Dynamic Island, status bar in the site's own colour, then the screenshot
+const icons = '<svg viewBox="0 0 66 12" aria-hidden="true"><g fill="currentColor"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="4.5" y="6" width="3" height="6" rx=".8"/><rect x="9" y="3.5" width="3" height="8.5" rx=".8"/><rect x="13.5" y="1" width="3" height="11" rx=".8"/><path d="M29 3.2a10 10 0 0 1 13 0l-1.4 1.5a8 8 0 0 0-10.2 0zm2.6 2.8a6 6 0 0 1 7.8 0L38 7.5a4 4 0 0 0-5 0zm2.6 2.8a2.2 2.2 0 0 1 2.6 0l-1.3 1.5z"/><rect x="47" y="1.5" width="16" height="9" rx="2.6" fill="none" stroke="currentColor" stroke-opacity=".45"/><rect x="48.6" y="3.1" width="12.8" height="5.8" rx="1.4"/><rect x="63.8" y="4.3" width="1.6" height="3.4" rx=".8" opacity=".45"/></g></svg>';
+const phone = (c, attrs = '', imgAttrs = 'loading="lazy"', alt = '') => `<div class="phone" ${attrs}><div class="phone-body"><div class="phone-screen" style="--bar:${c.bar}" data-tone="${c.barTone}"><div class="phone-status" aria-hidden="true"><span>9:41</span>${icons}</div><span class="phone-island" aria-hidden="true"></span><img src="${shot(`${c.key}-mobile`)}" alt="${alt}" ${imgAttrs} /></div></div></div>`;
 const live = (repo) => `https://andriiafanasiev.github.io/${repo}/${lang === 'uk' ? '?lang=uk' : ''}`;
 
 // Hero: the five sites as a fan of phones, the middle one on top
@@ -22,7 +26,8 @@ const order = ['tsvit', 'lunaria', 'pinka', 'winery', 'rama'];
 document.querySelector('[data-fan]').innerHTML = order
   .map((key, i) => {
     const p = fan[i];
-    return `<div class="phone" style="left:${p.left}%;top:${p.top}%;rotate:${p.rot}deg;z-index:${p.z}"><img src="${shot(`${key}-mobile`)}" alt="" ${i === 2 ? 'fetchpriority="high"' : 'loading="lazy"'} /></div>`;
+    const c = cases.find((x) => x.key === key);
+    return phone(c, `style="left:${p.left}%;top:${p.top}%;rotate:${p.rot}deg;z-index:${p.z}"`, i === 2 ? 'fetchpriority="high"' : 'loading="lazy"');
   })
   .join('');
 
@@ -36,7 +41,7 @@ document.querySelector('[data-cases]').innerHTML = cases
   <article class="case" id="case-${c.key}" data-case="${c.key}">
     <div class="relative pb-8 pr-[12%] lg:pb-10">
       <div class="browser"><div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>andriiafanasiev.github.io/${c.repo}</span></div><img src="${shot(`${c.key}-desktop`)}" alt="${L(`${c.name} home page on a laptop`, `Головна ${c.name} на ноутбуці`)}" loading="lazy" /></div>
-      <div class="phone"><img src="${shot(`${c.key}-mobile`)}" alt="${L(`${c.name} on a phone`, `${c.name} на телефоні`)}" loading="lazy" /></div>
+      ${phone(c, '', 'loading="lazy"', L(`${c.name} on a phone`, `${c.name} на телефоні`))}
     </div>
     <div class="grid gap-6 lg:grid-cols-2 lg:gap-10">
       <div>
@@ -76,7 +81,7 @@ document.querySelector('[data-prices]').innerHTML = prices
   .map(
     (p) => `
   <article class="price ${p.pick ? 'is-pick' : ''}">
-    <div class="flex items-start justify-between gap-4"><h3 class="font-display text-2xl font-bold">${t(p.name)}</h3>${p.pick ? `<span class="rounded-full bg-blue px-3 py-1 text-xs font-semibold text-white">${L('Most asked for', 'Найчастіше замовляють')}</span>` : ''}</div>
+    <div class="flex flex-wrap-reverse items-center justify-between gap-3"><h3 class="font-display text-2xl font-bold">${t(p.name)}</h3>${p.pick ? `<span class="whitespace-nowrap rounded-full bg-blue px-3 py-1.5 text-xs font-semibold leading-none text-white">${L('Most popular', 'Популярний')}</span>` : ''}</div>
     <p class="opacity-65">${t(p.text)}</p>
     <div class="mt-auto flex items-end justify-between gap-4 border-t border-current/12 pt-5">
       <p><span class="block text-sm opacity-55">${L('from', 'від')}</span><span class="font-display text-[2.6rem] font-extrabold leading-none tracking-[-0.03em]">${money(p)}</span></p>

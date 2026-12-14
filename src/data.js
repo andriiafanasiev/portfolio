@@ -2,6 +2,7 @@
 export const cases = [
   {
     key: 'pinka',
+    bar: '#ffc4d4', barTone: 'dark',
     repo: 'pinka-coffee',
     name: 'Pinka',
     niche: { en: 'Coffee shop, Podil', uk: 'Кавʼярня, Поділ' },
@@ -14,6 +15,7 @@ export const cases = [
   },
   {
     key: 'winery',
+    bar: '#1f1916', barTone: 'light',
     repo: 'kamiana-loza-winery',
     name: 'Kamiana Loza',
     niche: { en: 'Family winery, Odesa region', uk: 'Сімейна виноробня, Одещина' },
@@ -26,6 +28,7 @@ export const cases = [
   },
   {
     key: 'lunaria',
+    bar: '#efe6e1', barTone: 'dark',
     repo: 'lunaria-beauty',
     name: 'Lunaria',
     niche: { en: 'Beauty salon, Kyiv', uk: 'Салон краси, Київ' },
@@ -38,6 +41,7 @@ export const cases = [
   },
   {
     key: 'tsvit',
+    bar: '#eef1ec', barTone: 'dark',
     repo: 'tsvit-therapy',
     name: 'Tsvit',
     niche: { en: 'Psychotherapy practice', uk: 'Практика психотерапії' },
@@ -50,6 +54,7 @@ export const cases = [
   },
   {
     key: 'rama',
+    bar: '#16181b', barTone: 'light',
     repo: 'rama-windows',
     name: 'RAMA',
     niche: { en: 'Window factory, Dnipro', uk: 'Віконний завод, Дніпро' },
