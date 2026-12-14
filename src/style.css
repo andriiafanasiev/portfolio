@@ -30,6 +30,10 @@
 
 [data-header].is-scrolled > div { background: rgb(238 240 246 / 0.85); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-radius: 0 0 24px 24px; }
 
+/* Avatar: round photo with a cobalt ring, white on the blue contact block */
+.avatar { border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px var(--color-paper), 0 0 0 4px var(--color-blue); }
+.avatar-light { box-shadow: 0 0 0 3px var(--color-blue), 0 0 0 5px #fff; }
+
 /* Hero: a fan of phone screenshots */
 .phone { position: absolute; width: clamp(150px, 19vw, 236px); aspect-ratio: 390 / 844; border-radius: 34px; padding: 7px; background: #0e1020; box-shadow: 0 50px 80px -40px rgb(22 26 51 / .55); }
 .phone img { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 27px; background: #d8dcea; }
