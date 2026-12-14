@@ -30,11 +30,11 @@ export const cases = [
     name: 'Lunaria',
     niche: { en: 'Beauty salon, Kyiv', uk: 'Салон краси, Київ' },
     text: {
-      en: 'A calm night palette for a salon that sells evenings out. Prices sit next to photos of real work, and booking takes four taps.',
-      uk: 'Спокійна нічна палітра для салону, куди йдуть перед вечором. Ціни поруч із фото робіт, запис за чотири дотики.',
+      en: 'Powder tones and a fashion-magazine serif for a calm studio. The name runs edge to edge with a portrait set into it, and every price leads straight into booking.',
+      uk: 'Пудрові тони і серіф як у модному журналі для спокійної студії. Назва на всю ширину з портретом усередині, а кожна ціна веде одразу в запис.',
     },
-    features: { en: ['4-step online booking', 'Price list with tabs', 'Team of masters'], uk: ['Запис у 4 кроки', 'Прайс з вкладками', 'Команда майстрів'] },
-    bg: '#11141c', fg: '#eceef1', accent: '#d6b98c',
+    features: { en: ['4-step online booking', 'Prices that open into booking', 'Team of masters'], uk: ['Запис у 4 кроки', 'Ціни, що ведуть у запис', 'Команда майстрів'] },
+    bg: '#efe6e1', fg: '#2b211e', accent: '#5e3036',
   },
   {
     key: 'tsvit',
