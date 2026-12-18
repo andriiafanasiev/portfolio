@@ -107,7 +107,8 @@ export function mountBlob(canvas) {
     clearcoatRoughness: 0.08,
     iridescence: 1,
     iridescenceIOR: 1.45,
-    iridescenceThicknessRange: [180, 820],
+    iridescenceThicknessMinimum: 180,
+    iridescenceThicknessMaximum: 820,
     sheen: 0.25,
     sheenColor: new Color('#8b5cff'),
   });

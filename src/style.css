@@ -100,8 +100,18 @@
 /* About statement with screenshots set into the line as pills */
 .statement { font-family: var(--font-display); font-weight: 500; font-size: clamp(2.3rem, 6.4vw, 6.4rem); letter-spacing: -0.055em; line-height: 1.04; }
 .statement .grad { font-size: 1.08em; }
-.pill-img { display: inline-block; width: 2.3em; height: 0.86em; vertical-align: -0.06em; margin: 0 0.04em; border-radius: 999px; overflow: hidden; background: #ddd; }
-.pill-img img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.pill { position: relative; display: inline-block; width: 2.3em; height: 0.86em; vertical-align: -0.06em; margin: 0 0.04em; border-radius: 999px; overflow: hidden; }
+/* a glossy orb floating in a dark capsule */
+.pill-orb { background: radial-gradient(70% 120% at 50% 110%, #3048ff 0%, #14142a 55%, #08080b 100%); }
+.pill-orb i { position: absolute; top: 50%; left: 50%; width: 0.66em; height: 0.66em; translate: -50% -50%; border-radius: 50%; background: radial-gradient(circle at 32% 28%, #fff 0%, #e4d9ff 14%, #8b5cff 46%, #3048ff 78%, #1a1460 100%); box-shadow: 0 0 0.35em rgb(139 92 255 / 0.9); animation: pill-orbit 7s ease-in-out infinite; }
+@keyframes pill-orbit { 0%, 100% { translate: -120% -50%; } 50% { translate: 20% -50%; } }
+/* a slowly drifting mesh of the brand colours */
+.pill-mesh { background: radial-gradient(60% 90% at 20% 30%, #ff6ad5 0%, transparent 60%), radial-gradient(70% 100% at 80% 70%, #3048ff 0%, transparent 65%), radial-gradient(50% 80% at 60% 10%, #c9b8ff 0%, transparent 60%), #8b5cff; background-size: 200% 200%; animation: pill-drift 9s ease-in-out infinite alternate; }
+@keyframes pill-drift { from { background-position: 0% 0%; } to { background-position: 100% 100%; } }
+/* chrome ribs, like a metallic facade catching light */
+.pill-ribs { background: linear-gradient(100deg, rgb(48 72 255 / 0.35), rgb(255 106 213 / 0.25)), repeating-linear-gradient(90deg, #f4f4f8 0 0.06em, #b9b9c9 0.09em, #6e6e86 0.13em, #f4f4f8 0.17em); background-size: 100% 100%, 0.17em 100%; animation: pill-ribs 6s linear infinite; }
+@keyframes pill-ribs { to { background-position: 0 0, 1.7em 0; } }
+.reduced .pill i, .reduced .pill { animation: none; }
 .fact-v { font-family: var(--font-display); font-weight: 500; font-size: clamp(2.4rem, 4vw, 3.6rem); line-height: 1; letter-spacing: -0.05em; }
 
 /* Marquee words with a small glossy orb between them */
