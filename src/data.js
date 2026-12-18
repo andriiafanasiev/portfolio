@@ -67,8 +67,30 @@ export const cases = [
   },
 ];
 
-export const prices = [
-  { name: { en: 'Landing page', uk: 'Лендінг' }, text: { en: 'One page: services, prices, work and a contact button.', uk: 'Одна сторінка: послуги, ціни, роботи і кнопка звʼязку.' }, time: { en: '1–2 weeks', uk: '1–2 тижні' }, en: 190, uk: 8000 },
-  { name: { en: 'Multi-page site', uk: 'Сайт з кількома сторінками' }, text: { en: 'Separate service pages, price list, contacts, basic SEO.', uk: 'Окремі сторінки послуг, прайс, контакти, базове SEO.' }, time: { en: '2–3 weeks', uk: '2–3 тижні' }, en: 360, uk: 15000, pick: true },
-  { name: { en: 'Booking or shop', uk: 'Сайт із записом або магазином' }, text: { en: 'Online booking, cart or calculator, requests sent to Telegram.', uk: 'Онлайн-запис, кошик або калькулятор, заявки в Telegram.' }, time: { en: '3–5 weeks', uk: '3–5 тижнів' }, en: 600, uk: 25000 },
+// Services double as the price list: dollars in English, hryvnias in Ukrainian; null means "after a short chat"
+export const services = [
+  {
+    name: { en: 'Landing page', uk: 'Лендінг' },
+    text: { en: 'One page that explains what you do, shows your work and prices and gets people to message you.', uk: 'Одна сторінка, яка пояснює, що ви робите, показує роботи й ціни і веде людину до заявки.' },
+    tags: { en: ['Design', 'Responsive', 'Animations', 'Requests to Telegram'], uk: ['Дизайн', 'Адаптив', 'Анімації', 'Заявки в Telegram'] },
+    time: { en: '1–2 weeks', uk: '1–2 тижні' }, en: 190, uk: 8000,
+  },
+  {
+    name: { en: 'Multi-page site', uk: 'Сайт на кілька сторінок' },
+    text: { en: 'Separate pages for each service, a price list, contacts and basic SEO, so people find you on Google.', uk: 'Окремі сторінки послуг, прайс, контакти і базове SEO, щоб вас знаходили в Google.' },
+    tags: { en: ['Service pages', 'SEO', 'EN / UA', 'Analytics'], uk: ['Сторінки послуг', 'SEO', 'EN / UA', 'Аналітика'] },
+    time: { en: '2–3 weeks', uk: '2–3 тижні' }, en: 360, uk: 15000,
+  },
+  {
+    name: { en: 'Booking, cart or calculator', uk: 'Запис, кошик, калькулятор' },
+    text: { en: 'A site that takes orders on its own: online booking, a cart or a price calculator, with every request in your Telegram.', uk: 'Сайт, який сам приймає замовлення: онлайн-запис, кошик або калькулятор ціни, і кожна заявка у вашому Telegram.' },
+    tags: { en: ['Online booking', 'Cart', 'Calculator', 'Integrations'], uk: ['Онлайн-запис', 'Кошик', 'Калькулятор', 'Інтеграції'] },
+    time: { en: '3–5 weeks', uk: '3–5 тижнів' }, en: 600, uk: 25000,
+  },
+  {
+    name: { en: 'Telegram bot', uk: 'Telegram-бот' },
+    text: { en: 'Client booking, visit reminders and answers to common questions, on its own or together with the site.', uk: 'Запис клієнтів, нагадування про візит і відповіді на часті питання, окремо або разом із сайтом.' },
+    tags: { en: ['Booking', 'Reminders', 'FAQ', 'Admin panel'], uk: ['Запис', 'Нагадування', 'FAQ', 'Адмінка'] },
+    time: { en: 'from 1 week', uk: 'від 1 тижня' }, en: null, uk: null,
+  },
 ];

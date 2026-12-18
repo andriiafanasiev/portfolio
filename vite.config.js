@@ -14,5 +14,6 @@ export default defineConfig({
   // Relative base so the build works on GitHub Pages under /<repo>/
   base: './',
   plugins: [tailwindcss()],
-  build: { rollupOptions: { input: pages } },
+  // three.js is lazy-loaded for the hero blob only, so its chunk may stay over the default warning size
+  build: { rollupOptions: { input: pages }, chunkSizeWarningLimit: 700 },
 });

@@ -1,102 +1,136 @@
 import './style.css';
 import { applyDict, langSwitch, t, lang } from './lib/i18n.js';
 import { uk } from './uk.js';
-import { cases, prices } from './data.js';
+import { cases, services } from './data.js';
 import { initUI } from './lib/ui.js';
-import { initMotion, gsap, reduced } from './lib/motion.js';
+import { initMotion, gsap, ScrollTrigger, reduced } from './lib/motion.js';
 
 applyDict(uk);
 const L = (en, ukText) => (lang === 'uk' ? ukText : en);
 const shot = (name) => `./shots/${name}.webp`;
+const live = (repo) => `https://andriiafanasiev.github.io/${repo}/${lang === 'uk' ? '?lang=uk' : ''}`;
 
 // An iPhone: bezel, Dynamic Island, status bar in the site's own colour, then the screenshot
 const icons = '<svg viewBox="0 0 66 12" aria-hidden="true"><g fill="currentColor"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="4.5" y="6" width="3" height="6" rx=".8"/><rect x="9" y="3.5" width="3" height="8.5" rx=".8"/><rect x="13.5" y="1" width="3" height="11" rx=".8"/><path d="M29 3.2a10 10 0 0 1 13 0l-1.4 1.5a8 8 0 0 0-10.2 0zm2.6 2.8a6 6 0 0 1 7.8 0L38 7.5a4 4 0 0 0-5 0zm2.6 2.8a2.2 2.2 0 0 1 2.6 0l-1.3 1.5z"/><rect x="47" y="1.5" width="16" height="9" rx="2.6" fill="none" stroke="currentColor" stroke-opacity=".45"/><rect x="48.6" y="3.1" width="12.8" height="5.8" rx="1.4"/><rect x="63.8" y="4.3" width="1.6" height="3.4" rx=".8" opacity=".45"/></g></svg>';
-const phone = (c, attrs = '', imgAttrs = 'loading="lazy"', alt = '') => `<div class="phone" ${attrs}><div class="phone-body"><div class="phone-screen" style="--bar:${c.bar}" data-tone="${c.barTone}"><div class="phone-status" aria-hidden="true"><span>9:41</span>${icons}</div><span class="phone-island" aria-hidden="true"></span><img src="${shot(`${c.key}-mobile`)}" alt="${alt}" ${imgAttrs} /></div></div></div>`;
-const live = (repo) => `https://andriiafanasiev.github.io/${repo}/${lang === 'uk' ? '?lang=uk' : ''}`;
+const phone = (c, attrs = '', imgAttrs = 'loading="lazy"', alt = '', cls = '') =>
+  `<div class="phone${cls}" ${attrs}><div class="phone-body"><div class="phone-screen" style="--bar:${c.bar}" data-tone="${c.barTone}"><div class="phone-status" aria-hidden="true"><span>9:41</span>${icons}</div><span class="phone-island" aria-hidden="true"></span><img src="${shot(`${c.key}-mobile`)}" alt="${alt}" ${imgAttrs} draggable="false" /></div></div></div>`;
 
-// Hero: the five sites as a fan of phones, the middle one on top
+// Hero stage: five phones rising from the bottom edge, Pinka in the middle
 const fan = [
-  { left: 0, top: 16, rot: -13, z: 1 },
-  { left: 19, top: 6, rot: -6, z: 2 },
-  { left: 38, top: 0, rot: 0, z: 5 },
-  { left: 57, top: 7, rot: 6, z: 3 },
-  { left: 75, top: 17, rot: 12, z: 1 },
+  { key: 'tsvit', x: 14, y: -30, r: -12 },
+  { key: 'lunaria', x: 32, y: -14, r: -6 },
+  { key: 'pinka', x: 50, y: -6, r: 0, z: 5 },
+  { key: 'winery', x: 68, y: -14, r: 6 },
+  { key: 'rama', x: 86, y: -30, r: 12 },
 ];
-const order = ['tsvit', 'lunaria', 'pinka', 'winery', 'rama'];
-document.querySelector('[data-fan]').innerHTML = order
-  .map((key, i) => {
-    const p = fan[i];
-    const c = cases.find((x) => x.key === key);
-    return phone(c, `style="left:${p.left}%;top:${p.top}%;rotate:${p.rot}deg;z-index:${p.z}"`, i === 2 ? 'fetchpriority="high"' : 'loading="lazy"');
+document.querySelector('[data-fan]').innerHTML = fan
+  .map((p, i) => {
+    const c = cases.find((x) => x.key === p.key);
+    const edge = i === 0 || i === 4 ? ' fan-edge' : '';
+    const style = `style="left:${p.x}%;bottom:${p.y}%;translate:-50% 0;rotate:${p.r}deg;z-index:${p.z || 3 - Math.abs(2 - i)}"`;
+    return phone(c, style, i === 2 ? 'fetchpriority="high"' : 'loading="lazy"', '', edge);
   })
   .join('');
 
-// Work: a list of names that follows the scroll, and one panel per site
-document.querySelector('[data-case-nav]').innerHTML = cases
-  .map((c, i) => `<li><a class="case-nav-link" href="#case-${c.key}" ${i === 0 ? 'aria-current="true"' : ''}>${c.name}<small>${t(c.niche)}</small></a></li>`)
-  .join('');
-document.querySelector('[data-cases]').innerHTML = cases
+// Marquee
+const words = L(['Landing pages', 'Online booking', 'Shops and carts', 'Price calculators', 'Telegram bots', 'EN / UA sites'], ['Лендінги', 'Онлайн-запис', 'Магазини й кошики', 'Калькулятори ціни', 'Telegram-боти', 'Сайти EN / UA']);
+document.querySelectorAll('[data-marquee]').forEach(
+  (el) => (el.innerHTML = words.map((w) => `<span class="flex items-center gap-10 whitespace-nowrap">${w}<span class="mq-orb"></span></span>`).join('')),
+);
+
+// Services, which are also the price list
+const money = (s) => (s.uk === null ? L('Price after a chat', 'Ціна після розмови') : lang === 'uk' ? `${L('from', 'від')} ${s.uk.toLocaleString('uk-UA')} ₴` : `from $${s.en}`);
+document.querySelector('[data-services]').innerHTML = services
   .map(
-    (c) => `
-  <article class="case" id="case-${c.key}" data-case="${c.key}">
-    <div class="relative pb-8 pr-[12%] lg:pb-10">
-      <div class="browser"><div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>andriiafanasiev.github.io/${c.repo}</span></div><img src="${shot(`${c.key}-desktop`)}" alt="${L(`${c.name} home page on a laptop`, `Головна ${c.name} на ноутбуці`)}" loading="lazy" /></div>
-      ${phone(c, '', 'loading="lazy"', L(`${c.name} on a phone`, `${c.name} на телефоні`))}
-    </div>
-    <div class="grid gap-6 lg:grid-cols-2 lg:gap-10">
-      <div>
-        <p class="text-[15px] opacity-65 lg:hidden">${t(c.niche)}</p>
-        <h3 class="mt-1 font-display text-[2.6rem] font-extrabold leading-none tracking-[-0.03em] lg:sr-only">${c.name}</h3>
-        <p class="mt-4 text-[17px] leading-relaxed opacity-80 lg:mt-0">${t(c.text)}</p>
-      </div>
-      <div>
-        <ul class="flex flex-wrap gap-2">${t(c.features).map((f) => `<li class="tag">${f}</li>`).join('')}</ul>
-        <div class="mt-7 flex flex-wrap items-center gap-6">
-          <a class="case-link" href="${live(c.repo)}" target="_blank" rel="noopener">${L('Open the live site', 'Відкрити сайт')}<span class="sr-only"> ${c.name}</span></a>
-          <a class="case-sub" href="https://github.com/andriiafanasiev/${c.repo}" target="_blank" rel="noopener">${L('Code on GitHub', 'Код на GitHub')}<span class="sr-only"> ${c.name}</span></a>
-        </div>
-      </div>
-    </div>
+    (s, i) => `
+  <article class="svc">
+    <span class="svc-n grad">0${i + 1}</span>
+    <h3 class="svc-name">${t(s.name)}</h3>
+    <div><p class="text-ink/65">${t(s.text)}</p><ul class="svc-tags">${t(s.tags).map((x) => `<li>${x}</li>`).join('')}</ul></div>
+    <div class="lg:text-right"><p class="svc-price">${money(s)}</p><p class="mt-1 text-sm text-ink/50">${t(s.time)}</p></div>
   </article>`,
   )
   .join('');
 
-// The panel crossing the middle of the screen paints the stage and lights up its name
-const stage = document.querySelector('[data-stage]');
-const navLinks = [...document.querySelectorAll('.case-nav-link')];
-const paint = (key) => {
-  const c = cases.find((x) => x.key === key);
-  stage.style.setProperty('--bg', c.bg);
-  stage.style.setProperty('--fg', c.fg);
-  stage.style.setProperty('--accent', c.accent);
-  navLinks.forEach((a) => a.setAttribute('aria-current', String(a.hash === `#case-${key}`)));
+// Work: one big dark card per site
+const track = document.querySelector('[data-work-track]');
+track.innerHTML = cases
+  .map(
+    (c, i) => `
+  <article class="case" style="--accent:${c.accent === '#5e3036' ? '#b0707a' : c.accent}">
+    <div class="case-laptop" aria-hidden="true"><div class="screen"><img src="${shot(`${c.key}-desktop`)}" alt="" loading="lazy" draggable="false" /></div></div>
+    ${phone(c, '', 'loading="lazy"', '')}
+    <div class="case-shade"></div>
+    <p class="case-meta"><span>0${i + 1} / 0${cases.length}</span><span>${t(c.niche)}</span></p>
+    <div class="case-name"><h3>${c.name}</h3><p>${t(c.features).join(', ')}</p></div>
+    <a class="case-go" href="${live(c.repo)}" target="_blank" rel="noopener" aria-label="${L(`Open ${c.name} live`, `Відкрити ${c.name}`)}">↗</a>
+  </article>`,
+  )
+  .join('');
+
+const step = () => track.querySelector('.case').offsetWidth + 16;
+document.querySelector('[data-work-prev]')?.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
+document.querySelector('[data-work-next]')?.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
+
+// drag to scroll on desktop
+let drag = null;
+track.addEventListener('pointerdown', (e) => {
+  if (e.pointerType !== 'mouse' || e.target.closest('a')) return;
+  drag = { x: e.clientX, left: track.scrollLeft, moved: false };
+  track.classList.add('is-dragging');
+});
+window.addEventListener('pointermove', (e) => {
+  if (!drag) return;
+  const dx = e.clientX - drag.x;
+  if (Math.abs(dx) > 4) drag.moved = true;
+  track.scrollLeft = drag.left - dx;
+});
+window.addEventListener('pointerup', () => {
+  if (!drag) return;
+  drag = null;
+  track.classList.remove('is-dragging');
+});
+
+// Process: the step in the middle of the screen is sharp and drives the visual on the right
+const steps = [...document.querySelectorAll('[data-step]')];
+const visuals = [...document.querySelectorAll('[data-vis]')];
+const activate = (n) => {
+  steps.forEach((s) => s.classList.toggle('is-active', s.dataset.step === String(n)));
+  visuals.forEach((v) => v.classList.toggle('is-active', v.dataset.vis === String(n)));
 };
-paint(cases[0].key);
-const io = new IntersectionObserver((entries) => entries.forEach((e) => e.isIntersecting && paint(e.target.dataset.case)), { rootMargin: '-50% 0px -50% 0px' });
-document.querySelectorAll('[data-case]').forEach((el) => io.observe(el));
+activate(0);
+const stepWatch = new IntersectionObserver((entries) => entries.forEach((e) => e.isIntersecting && activate(e.target.dataset.step)), { rootMargin: '-45% 0px -45% 0px' });
+steps.forEach((s) => stepWatch.observe(s));
 
-// Prices: dollars in English, hryvnias in Ukrainian
-const money = (p) => (lang === 'uk' ? `${p.uk.toLocaleString('uk-UA')} ₴` : `$${p.en}`);
-document.querySelector('[data-prices]').innerHTML = prices
-  .map(
-    (p) => `
-  <article class="price ${p.pick ? 'is-pick' : ''}">
-    <div class="flex flex-wrap-reverse items-center justify-between gap-3"><h3 class="font-display text-2xl font-bold">${t(p.name)}</h3>${p.pick ? `<span class="whitespace-nowrap rounded-full bg-blue px-3 py-1.5 text-xs font-semibold leading-none text-white">${L('Most popular', 'Популярний')}</span>` : ''}</div>
-    <p class="opacity-65">${t(p.text)}</p>
-    <div class="mt-auto flex items-end justify-between gap-4 border-t border-current/12 pt-5">
-      <p><span class="block text-sm opacity-55">${L('from', 'від')}</span><span class="font-display text-[2.6rem] font-extrabold leading-none tracking-[-0.03em]">${money(p)}</span></p>
-      <p class="text-sm opacity-65">${t(p.time)}</p>
-    </div>
-  </article>`,
-  )
-  .join('');
+// Footer clock in Kyiv time
+const clock = document.querySelector('[data-clock]');
+const tick = () => (clock.textContent = new Intl.DateTimeFormat('uk-UA', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Kyiv' }).format(new Date()));
+tick();
+setInterval(tick, 20_000);
 
 initUI();
 langSwitch();
 initMotion();
 
+// The WebGL blob loads after everything else, and only where it can run smoothly
+const canvas = document.querySelector('[data-blob]');
+if (!reduced && canvas && window.WebGLRenderingContext) {
+  const load = () => import('./blob.js').then((m) => m.mountBlob(canvas)).catch(() => {});
+  if ('requestIdleCallback' in window) requestIdleCallback(load, { timeout: 1500 });
+  else setTimeout(load, 600);
+}
+
 if (!reduced) {
-  gsap.to('.hero-in', { opacity: 1, y: 0, duration: 1.1, ease: 'expo.out', stagger: 0.1, delay: 0.5 });
-  // the phones arrive stacked and fan out once
-  gsap.from('[data-fan] .phone', { left: '38%', top: '0%', rotate: 0, opacity: 0, y: 80, duration: 1.4, ease: 'expo.out', stagger: { each: 0.08, from: 'center' }, delay: 0.3 });
-} else document.querySelectorAll('.hero-in').forEach((el) => (el.style.opacity = 1));
+  gsap.to('.hero-line', { opacity: 1, y: 0, duration: 1.3, ease: 'expo.out', stagger: 0.12, delay: 0.15 });
+  gsap.to('.hero-in', { opacity: 1, y: 0, duration: 1.2, ease: 'expo.out', stagger: 0.12, delay: 0.45 });
+  gsap.from('.fan .phone', { yPercent: 40, opacity: 0, duration: 1.6, ease: 'expo.out', stagger: { each: 0.08, from: 'center' }, delay: 0.7 });
+  gsap.utils.toArray('[data-float]').forEach((el) => {
+    gsap.to(el, { yPercent: Number(el.dataset.float) * 4, ease: 'none', scrollTrigger: { trigger: '.stage', start: 'top 80%', end: 'bottom top', scrub: true } });
+  });
+  // the about statement lights up word by word as it scrolls past
+  const words = document.querySelectorAll('.statement > *');
+  gsap.fromTo(words, { opacity: 0.14 }, { opacity: 1, stagger: 0.1, ease: 'none', scrollTrigger: { trigger: '.statement', start: 'top 80%', end: 'bottom 50%', scrub: true } });
+  window.addEventListener('load', () => ScrollTrigger.refresh());
+} else {
+  document.querySelectorAll('.hero-in, .hero-line').forEach((el) => (el.style.opacity = 1));
+}

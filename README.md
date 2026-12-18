@@ -8,13 +8,19 @@ Ukrainian by default with an English switch (`?lang=en` or the EN / UA toggle). 
 
 ## Sections
 
-- Hero with a fan of the five demo sites on phones
-- Work: one card per demo, painted in that site's own colours, with a laptop and a phone screenshot; on desktop the cards stack as you scroll
-- Prices and timelines, how the work goes, FAQ, contacts
+- Floating glass navigation pill
+- Hero: two-line headline (geometric sans plus an italic serif in a blue-violet-pink gradient) over a dark stage with a WebGL chrome blob and the five demo sites on iPhone mockups
+- Marquee of services, then an "about" statement with screenshots set into the line as pills, lighting up word by word on scroll
+- Services that double as the price list
+- Work: a draggable horizontal track of large dark cards with a tilted laptop and a phone for each demo
+- Process on a dark background: the step in the middle of the screen stays sharp, the rest blur, and the visual on the right follows
+- FAQ, contact block with a live Kyiv clock in the footer
+
+The blob lives in `src/blob.js` (three.js, simplex-noise displacement with recomputed normals, iridescent physical material lit by a baked gradient studio). It is lazy-loaded after the page settles, paused when off screen, and skipped entirely under `prefers-reduced-motion`; a CSS orb stands in for it.
 
 ## Stack
 
-Vite, Tailwind CSS v4, GSAP, Lenis, vanilla JS modules. Type: Wix Madefor Display and Wix Madefor Text. Deployed to GitHub Pages by `.github/workflows/deploy.yml` on every push to `main`.
+Vite, Tailwind CSS v4, GSAP, Lenis, three.js, vanilla JS modules. Type: Geologica, Golos Text and Cormorant Garamond. Deployed to GitHub Pages by `.github/workflows/deploy.yml` on every push to `main`.
 
 ```bash
 npm install
