@@ -124,9 +124,6 @@ if (!reduced) {
   gsap.to('.hero-line', { opacity: 1, y: 0, duration: 1.3, ease: 'expo.out', stagger: 0.12, delay: 0.15 });
   gsap.to('.hero-in', { opacity: 1, y: 0, duration: 1.2, ease: 'expo.out', stagger: 0.12, delay: 0.45 });
   gsap.from('.fan .phone', { yPercent: 40, opacity: 0, duration: 1.6, ease: 'expo.out', stagger: { each: 0.08, from: 'center' }, delay: 0.7 });
-  gsap.utils.toArray('[data-float]').forEach((el) => {
-    gsap.to(el, { yPercent: Number(el.dataset.float) * 4, ease: 'none', scrollTrigger: { trigger: '.stage', start: 'top 80%', end: 'bottom top', scrub: true } });
-  });
   // the about statement lights up word by word as it scrolls past
   const words = document.querySelectorAll('.statement > *');
   gsap.fromTo(words, { opacity: 0.14 }, { opacity: 1, stagger: 0.1, ease: 'none', scrollTrigger: { trigger: '.statement', start: 'top 80%', end: 'bottom 50%', scrub: true } });
