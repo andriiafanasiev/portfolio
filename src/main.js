@@ -62,8 +62,7 @@ track.innerHTML = cases
     ${phone(c, '', 'loading="lazy"', '')}
     <div class="case-shade"></div>
     <p class="case-meta"><span>0${i + 1} / 0${cases.length}</span><span>${t(c.niche)}</span></p>
-    <div class="case-name"><h3>${c.name}</h3><p>${t(c.features).join(', ')}</p></div>
-    ${c.crm ? `<div class="case-links"><a href="${live(c.repo)}" target="_blank" rel="noopener">${L('Shop', 'Магазин')} ↗</a><a href="${live(c.repo, c.crm)}" target="_blank" rel="noopener">CRM ↗</a></div>` : ''}
+    <div class="case-name"><h3>${c.name}</h3><p>${t(c.features).join(', ')}</p>${c.crm ? `<div class="case-links"><a href="${live(c.repo)}" target="_blank" rel="noopener">${L('Open the shop', 'Відкрити магазин')} ↗</a><a href="${live(c.repo, c.crm)}" target="_blank" rel="noopener">${L('Open the CRM', 'Відкрити CRM')} ↗</a></div>` : ''}</div>
     <a class="case-go" href="${live(c.repo)}" target="_blank" rel="noopener" aria-label="${L(`Open ${c.name} live`, `Відкрити ${c.name}`)}">↗</a>
   </article>`,
   )
