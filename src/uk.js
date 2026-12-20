@@ -2,7 +2,7 @@
 export const uk = {
   'meta.title': 'Андрій Левченко · Сайти і Telegram-боти для малого бізнесу',
   'meta.title.en': 'Andrii Levchenko · Websites and Telegram bots for small businesses',
-  'meta.description': 'Фронтенд-розробник з України. Роблю сайти і Telegram-ботів для салонів, кавʼярень, клінік і виробників. Лендінг за 1–2 тижні.',
+  'meta.description': 'Фронтенд-розробник з України. Роблю сайти і Telegram-ботів для магазинів, кавʼярень, клінік і виробників. Лендінг за 1–2 тижні.',
   skip: 'Перейти до змісту',
   'logo.label': 'Андрій Левченко, на головну',
   'logo.name': 'Андрій Левченко',

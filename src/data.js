@@ -1,4 +1,4 @@
-// The five demo sites shown in the Work section, in English and Ukrainian.
+// The five demo projects shown in the Work section, in English and Ukrainian.
 export const cases = [
   {
     key: 'pinka',
@@ -27,17 +27,18 @@ export const cases = [
     bg: '#1f1916', fg: '#f3efe8', accent: '#c49a5a',
   },
   {
-    key: 'lunaria',
-    bar: '#efe6e1', barTone: 'dark',
-    repo: 'lunaria-beauty',
-    name: 'Lunaria',
-    niche: { en: 'Beauty salon, Kyiv', uk: 'Салон краси, Київ' },
+    key: 'zillia',
+    bar: '#fffff5', barTone: 'dark',
+    repo: 'zillia-skincare',
+    crm: 'admin.html',
+    name: 'Zillia',
+    niche: { en: 'Skincare shop with a CRM', uk: 'Магазин косметики з CRM' },
     text: {
-      en: 'Powder tones and a fashion-magazine serif for a calm studio. The name runs edge to edge with a portrait set into it, and every price leads straight into booking.',
-      uk: 'Пудрові тони і серіф як у модному журналі для спокійної студії. Назва на всю ширину з портретом усередині, а кожна ціна веде одразу в запис.',
+      en: 'A whole online shop, not just a storefront: catalogue, cart and checkout with Nova Poshta, plus the manager’s CRM where every order lands, gets a tracking number and moves through statuses.',
+      uk: 'Цілий інтернет-магазин, а не просто вітрина: каталог, кошик і оформлення з Новою Поштою, а ще CRM менеджера, куди падає кожне замовлення, отримує ТТН і рухається по статусах.',
     },
-    features: { en: ['4-step online booking', 'Prices that open into booking', 'Team of masters'], uk: ['Запис у 4 кроки', 'Ціни, що ведуть у запис', 'Команда майстрів'] },
-    bg: '#efe6e1', fg: '#2b211e', accent: '#5e3036',
+    features: { en: ['Catalogue and cart', 'Checkout with Nova Poshta', 'Order CRM'], uk: ['Каталог і кошик', 'Оформлення з Новою Поштою', 'CRM для замовлень'] },
+    bg: '#e7e9d4', fg: '#4a5b35', accent: '#8fa06a',
   },
   {
     key: 'tsvit',
@@ -82,9 +83,9 @@ export const services = [
     time: { en: '2–3 weeks', uk: '2–3 тижні' }, en: 360, uk: 15000,
   },
   {
-    name: { en: 'Booking, cart or calculator', uk: 'Запис, кошик, калькулятор' },
-    text: { en: 'A site that takes orders on its own: online booking, a cart or a price calculator, with every request in your Telegram.', uk: 'Сайт, який сам приймає замовлення: онлайн-запис, кошик або калькулятор ціни, і кожна заявка у вашому Telegram.' },
-    tags: { en: ['Online booking', 'Cart', 'Calculator', 'Integrations'], uk: ['Онлайн-запис', 'Кошик', 'Калькулятор', 'Інтеграції'] },
+    name: { en: 'Shop, booking or calculator', uk: 'Магазин, запис, калькулятор' },
+    text: { en: 'A site that takes orders on its own: a shop with a cart, online booking or a price calculator. Orders land in a simple CRM and in your Telegram.', uk: 'Сайт, який сам приймає замовлення: магазин з кошиком, онлайн-запис або калькулятор ціни. Замовлення падають у просту CRM і у ваш Telegram.' },
+    tags: { en: ['Online shop', 'Order CRM', 'Online booking', 'Calculator'], uk: ['Інтернет-магазин', 'CRM замовлень', 'Онлайн-запис', 'Калькулятор'] },
     time: { en: '3–5 weeks', uk: '3–5 тижнів' }, en: 600, uk: 25000,
   },
   {

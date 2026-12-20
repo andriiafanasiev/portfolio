@@ -9,10 +9,10 @@ Ukrainian by default with an English switch (`?lang=en` or the EN / UA toggle). 
 ## Sections
 
 - Floating glass navigation pill
-- Hero: two-line headline (geometric sans plus an italic serif in a blue-violet-pink gradient) over a dark stage with a WebGL chrome blob and the five demo sites on iPhone mockups
+- Hero: two-line headline (geometric sans plus an upright display serif in a blue-violet-pink gradient) over a dark stage with a WebGL chrome blob and the five demo sites on iPhone mockups
 - Marquee of services, then an "about" statement with screenshots set into the line as pills, lighting up word by word on scroll
 - Services that double as the price list
-- Work: a draggable horizontal track of large dark cards with a tilted laptop and a phone for each demo
+- Work: a draggable horizontal track of large dark cards with a tilted laptop and a phone for each demo; the Zillia shop shows its order CRM on the laptop and gets separate Shop and CRM links
 - Process on a dark background: the step in the middle of the screen stays sharp, the rest blur, and the visual on the right follows
 - FAQ, contact block with a live Kyiv clock in the footer
 
