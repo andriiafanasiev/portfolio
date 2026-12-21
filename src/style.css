@@ -7,8 +7,8 @@
   --color-blue: #3048ff;
   --color-violet: #8b5cff;
   --color-pink: #ff6ad5;
-  --font-display: "Geologica", system-ui, sans-serif;
-  --font-sans: "Golos Text", system-ui, sans-serif;
+  --font-display: "inter", sans-serif;
+  --font-sans: "inter", system-ui, sans-serif;
   --font-serif: "Noto Serif Display", Georgia, serif;
   --spacing-18: 4.5rem;
 }
