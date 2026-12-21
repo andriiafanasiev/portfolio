@@ -32,7 +32,7 @@ async function shoot(browser, name, path, device, lang, place, storage = {}) {
   }, storage);
   // a fresh query string, so a just-deployed site is not served from the Pages cache
   await page.goto(`${BASE}/${path}${path.includes('?') ? '&' : '?'}lang=${lang}&v=${Date.now()}`, { waitUntil: 'load' });
-  await page.evaluate(() => document.fonts.ready);
+  await page.evaluate(() => Promise.race([document.fonts.ready.then(() => 0), new Promise((r) => setTimeout(r, 5000))]));
   if (place && place !== '0') {
     const [, sel, off] = place.match(/^(.+?)([+-][\d.]+)?$/);
     const to = await page.evaluate(([s, o]) => (s === '0' ? 0 : document.querySelector(s).getBoundingClientRect().top + scrollY) + o * innerHeight, [sel, Number(off || 0)]);
@@ -44,7 +44,8 @@ async function shoot(browser, name, path, device, lang, place, storage = {}) {
     }
   }
   await page.waitForTimeout(2600);
-  await page.evaluate(() => Promise.all([...document.images].filter((i) => { const r = i.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight && r.width; }).map((i) => i.decode().catch(() => {}))));
+  // photos in view: decoded, or five seconds at most
+  await page.evaluate(() => Promise.race([new Promise((r) => setTimeout(r, 5000)), Promise.all([...document.images].filter((i) => { const r = i.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight && r.width; }).map((i) => i.decode().catch(() => {})))]));
   await page.waitForTimeout(place === '0' || !place ? 2400 : 900);
   await sharp(await page.screenshot()).resize({ width }).webp({ quality: 80 }).toFile(`public/shots/${name}.webp`);
   console.log('shot', name, Math.round((Date.now() - started) / 1000) + 's');
@@ -66,7 +67,10 @@ for (const lang of ['uk', 'en']) {
 await Promise.all(
   Array.from({ length: 4 }, async () => {
     const browser = await chromium.launch();
-    for (let job = jobs.shift(); job; job = jobs.shift()) await shoot(browser, ...job);
+    for (let job = jobs.shift(); job; job = jobs.shift()) {
+      console.log('start', job[0]);
+      await shoot(browser, ...job);
+    }
     await browser.close();
   }),
 );
