@@ -5,139 +5,218 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Pinka · Coffee & croissants on Podil, Kyiv</title>
     <meta name="description" content="Specialty coffee roasted every Monday, breakfast all day and croissants out of the oven at 7:30. Kostiantynivska Street, Podil, Kyiv." />
-    <meta name="theme-color" content="#ffb3d1" />
+    <meta name="theme-color" content="#ffd3df" />
     <meta property="og:title" content="Pinka · Coffee on Podil" />
     <meta property="og:description" content="Our own roast, breakfast all day and croissants at 7:30." />
+    <meta property="og:image" content="https://images.unsplash.com/photo-1529892485617-25f63cd7b1e9?auto=format&fit=crop&w=1200&h=630&q=80" />
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Onest:wght@400;500;600&family=Unbounded:wght@700;800;900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Rubik:wght@400;500;600&display=swap" rel="stylesheet" />
     <link rel="preconnect" href="https://images.unsplash.com" />
     <script>document.documentElement.classList.add('js')</script>
-    <script type="module" crossorigin src="./assets/index-aBV0ey30.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-qMyHsgDr.css">
+    <script type="module" crossorigin src="./assets/index-ClNkMMjx.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CtzkX9eu.css">
   </head>
-  <body>
-    <a href="#main" class="skip" data-t="skip">Skip to content</a>
+  <body class="bg-milk font-sans text-choco antialiased">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-full focus:bg-choco focus:px-4 focus:py-2 focus:text-milk" data-t="skip">Skip to content</a>
 
-    <header data-header class="top">
-      <a href="#top" class="logo" aria-label="Pinka">pinka</a>
-      <nav class="nav" aria-label="Main">
-        <a href="#menu" data-t="nav.menu">Menu</a>
-        <a href="#build" data-t="nav.build">Build a drink</a>
-        <a href="#beans" data-t="nav.beans">Beans</a>
-        <a href="#visit" data-t="nav.visit">Visit</a>
-      </nav>
-      <div class="top-right">
-        <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="uk">UA</button></div>
-        <a href="#build" class="btn btn-ink top-cta" data-t="cta.order">Order ahead</a>
-        <button type="button" data-menu-btn aria-expanded="false" aria-controls="menu-panel" aria-label="Open menu" class="burger"><span class="bar"></span><span class="bar"></span></button>
+    <header data-header class="fixed inset-x-0 top-0 z-50">
+      <div class="mx-auto flex h-18 max-w-[1440px] items-center justify-between gap-6 px-5 lg:h-20 lg:px-10">
+        <a href="#top" class="flex items-center gap-2" aria-label="Pinka, home">
+          <svg class="size-10" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#ff4f8b" /><ellipse cx="20" cy="20" rx="8.5" ry="12" fill="#2b1712" transform="rotate(28 20 20)" /><path d="M24.5 9.8c-5 3.6-1.4 9-4.6 11.6-2.6 2.1-1.3 6.2-4.6 8.6" fill="none" stroke="#ff4f8b" stroke-width="1.8" stroke-linecap="round" /></svg>
+          <span class="font-display text-[1.7rem] leading-none">pinka</span>
+        </a>
+        <nav class="hidden items-center gap-1 rounded-full bg-white/70 p-1.5 text-[15px] font-medium backdrop-blur lg:flex" aria-label="Main">
+          <a class="pill-link" href="#menu" data-t="nav.menu">Menu</a>
+          <a class="pill-link" href="#build" data-t="nav.build">Build a drink</a>
+          <a class="pill-link" href="#beans" data-t="nav.beans">Beans</a>
+          <a class="pill-link" href="#visit" data-t="nav.visit">Visit</a>
+        </nav>
+        <div class="flex items-center gap-2">
+          <div class="lang hidden sm:flex" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="uk">UA</button></div>
+          <a href="#build" class="btn btn-choco hidden md:inline-flex" data-magnetic data-t="cta.order">Order ahead</a>
+          <button type="button" data-menu-btn aria-expanded="false" aria-controls="menu-panel" aria-label="Open menu" class="grid size-11 place-items-center rounded-full bg-choco text-milk lg:hidden">
+            <span class="grid gap-[5px]"><span class="bar block h-0.5 w-5 bg-current"></span><span class="bar block h-0.5 w-5 bg-current"></span></span>
+          </button>
+        </div>
       </div>
     </header>
 
-    <div id="menu-panel" data-menu class="sheet">
-      <nav aria-label="Mobile">
-        <span><a data-menu-item href="#menu" data-t="nav.menu">Menu</a></span>
-        <span><a data-menu-item href="#build" data-t="nav.build">Build a drink</a></span>
-        <span><a data-menu-item href="#beans" data-t="nav.beans">Beans</a></span>
-        <span><a data-menu-item href="#visit" data-t="nav.visit">Visit</a></span>
+    <div id="menu-panel" data-menu class="fixed inset-0 z-40 flex flex-col justify-between bg-pink px-5 pb-10 pt-28 lg:hidden">
+      <nav class="grid gap-2 font-display text-[2.8rem] leading-[1.1]" aria-label="Mobile">
+        <span class="overflow-hidden"><a data-menu-item class="block" href="#menu" data-t="nav.menu">Menu</a></span>
+        <span class="overflow-hidden"><a data-menu-item class="block" href="#build" data-t="nav.build">Build a drink</a></span>
+        <span class="overflow-hidden"><a data-menu-item class="block" href="#beans" data-t="nav.beans">Beans</a></span>
+        <span class="overflow-hidden"><a data-menu-item class="block" href="#visit" data-t="nav.visit">Visit</a></span>
       </nav>
-      <div class="sheet-foot"><span class="status"><i data-status-dot></i><span data-status></span></span><div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="uk">UA</button></div></div>
+      <div class="grid gap-5">
+        <a href="#build" class="btn btn-choco justify-center" data-t="cta.order">Order ahead</a>
+        <div class="flex items-center justify-between text-sm"><span class="flex items-center gap-2"><span data-status-dot class="size-2 rounded-full"></span><span data-status></span></span><div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="uk">UA</button></div></div>
+      </div>
     </div>
 
     <main id="main">
-      <!-- One cup, five scenes: the wordmark first, then four drinks as you scroll -->
-      <section id="top" data-hero data-stage class="stage">
-        <div class="stage-pin">
-          <h1 class="sr-only" data-t="hero.title">Pinka: coffee, croissants and slow mornings on Podil</h1>
-          <div class="word" data-word aria-hidden="true"><span>pin</span><span>ka</span></div>
-          <div class="names" data-names aria-hidden="true"></div>
-          <div class="cup-wrap" data-cup-wrap><div class="cup" data-cup="hero"></div></div>
-          <div class="hero-copy" data-scene="0">
-            <p class="lead" data-t="hero.lead">Our own roast every Monday, croissants at 7:30 and breakfast all day. Order ahead and skip the queue.</p>
-            <div class="row"><a href="#build" class="btn btn-ink" data-magnetic data-t="cta.order">Order ahead</a><a href="#menu" class="btn btn-ghost" data-t="cta.menu">See the menu</a></div>
+      <!-- Hero -->
+      <section id="top" data-hero class="relative overflow-hidden bg-pink pb-16 pt-28 lg:pb-24 lg:pt-36">
+        <div class="mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-12 px-5 lg:grid-cols-12 lg:gap-8 lg:px-10">
+          <div class="relative z-10 lg:col-span-7">
+            <p class="hero-in inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-medium"><span data-status-dot class="size-2.5 rounded-full"></span><span data-status>Open</span></p>
+            <h1 data-split="load" class="mt-6 font-display text-[clamp(3rem,8.2vw,7.6rem)] leading-[0.92] tracking-[-0.02em]" data-t="hero.title">Coffee, croissants &amp; slow mornings on Podil</h1>
+            <p class="hero-in mt-7 max-w-md text-lg leading-relaxed text-choco/75" data-t="hero.lead">We roast our own beans every Monday and pull the first croissants out of the oven at 7:30. Order ahead and skip the queue.</p>
+            <div class="hero-in mt-9 flex flex-wrap gap-3">
+              <a href="#build" class="btn btn-choco" data-magnetic data-t="cta.order">Order ahead</a>
+              <a href="#menu" class="btn btn-white" data-t="cta.menu">See the menu</a>
+            </div>
           </div>
-          <div class="hero-side" data-scene="0"><span class="status"><i data-status-dot></i><span data-status>Open</span></span><p data-t="hero.place">Kostiantynivska St,<br />Podil, Kyiv</p></div>
-          <div data-drink-cards></div>
-          <div class="dots" data-dots aria-hidden="true"></div>
+          <div class="relative h-[420px] sm:h-[520px] lg:col-span-5 lg:h-[600px]">
+            <div class="collage-a absolute right-0 top-0 aspect-square w-[78%] overflow-hidden rounded-full border-[10px] border-white shadow-[0_40px_80px_-40px_rgba(43,23,18,.6)]">
+              <img src="https://images.unsplash.com/photo-1529892485617-25f63cd7b1e9?auto=format&fit=crop&w=900&h=900&q=80" alt="Four cappuccinos with latte art, seen from above" data-t-attr="alt:hero.alt1" class="size-full object-cover" fetchpriority="high" />
+            </div>
+            <div class="collage-b absolute bottom-0 left-0 w-[52%] -rotate-6 overflow-hidden rounded-[28px] border-[8px] border-white shadow-[0_40px_80px_-40px_rgba(43,23,18,.6)]">
+              <img src="https://images.unsplash.com/photo-1763207291761-e27bb059d851?auto=format&fit=crop&w=700&h=840&q=80" alt="A pile of freshly baked croissants" data-t-attr="alt:hero.alt2" class="aspect-[5/6] w-full object-cover" />
+            </div>
+            <div class="sticker absolute bottom-[18%] right-[4%] grid size-28 rotate-12 place-items-center rounded-full bg-lime text-center font-display text-sm leading-tight sm:size-32" data-t="hero.sticker">Fresh roast every Monday</div>
+            <div class="sticker absolute left-[8%] top-[8%] rounded-full bg-choco px-4 py-2 text-sm font-medium text-milk -rotate-6" data-t="hero.tag">☕ from 55 ₴</div>
+          </div>
         </div>
       </section>
 
+      <!-- Marquee -->
+      <div class="marquee -rotate-1 bg-choco py-5 text-milk" style="--marquee-speed: 34s" aria-hidden="true">
+        <div class="marquee-track items-center gap-8 pr-8 font-display text-[clamp(1.6rem,3.2vw,2.6rem)]" data-marquee></div>
+        <div class="marquee-track items-center gap-8 pr-8 font-display text-[clamp(1.6rem,3.2vw,2.6rem)]" data-marquee></div>
+      </div>
+
       <!-- Menu -->
-      <section id="menu" class="menu" aria-labelledby="menu-title">
-        <div class="wrap">
-          <h2 id="menu-title" data-split class="h1" data-t="menu.title">The menu</h2>
-          <div data-tabs>
-            <div class="menu-bar">
-              <div role="tablist" aria-label="Menu sections" data-t-attr="aria-label:menu.sections" data-menu-tabs class="tabs"></div>
-              <p data-t="menu.lead">Oat or almond milk at no extra cost. Breakfast is served all day.</p>
+      <section id="menu" class="py-24 md:py-32" aria-labelledby="menu-title">
+        <div class="mx-auto max-w-[1440px] px-5 lg:px-10">
+          <div class="flex flex-wrap items-end justify-between gap-6">
+            <h2 id="menu-title" data-split class="font-display text-[clamp(2.6rem,6.8vw,6rem)] leading-[0.95]" data-t="menu.title">The menu</h2>
+            <p class="max-w-sm text-choco/70" data-t="menu.lead">Oat or almond milk at no extra cost. Breakfast is served all day.</p>
+          </div>
+          <div class="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-12" data-tabs>
+            <div class="lg:col-span-4">
+              <div role="tablist" aria-label="Menu sections" data-t-attr="aria-label:menu.sections" data-menu-tabs class="row-track -mx-5 gap-2 px-5 lg:mx-0 lg:grid lg:gap-2 lg:px-0"></div>
+              <div class="mt-6 hidden overflow-hidden rounded-[32px] lg:block"><img data-menu-photo src="https://images.unsplash.com/photo-1529892485617-25f63cd7b1e9?auto=format&fit=crop&w=700&h=700&q=80" alt="" class="aspect-square w-full object-cover transition-opacity duration-500" loading="lazy" /></div>
             </div>
-            <div data-menu-panels></div>
+            <div data-menu-panels class="lg:col-span-8"></div>
           </div>
         </div>
-        <div class="peek" data-peek aria-hidden="true"></div>
       </section>
 
       <!-- Builder -->
-      <section id="build" class="build" data-build aria-labelledby="build-title">
-        <div class="wrap build-grid">
-          <div class="build-cup"><div class="cup" data-cup="build" role="img" aria-label="A paper cup with your order printed on it" data-t-attr="aria-label:build.svg"></div></div>
-          <div class="build-side">
-            <h2 id="build-title" data-split class="h1" data-t="build.title">Your order, printed on the cup</h2>
-            <form id="builder">
-              <fieldset><legend data-t="build.drink">Drink</legend><div data-drinks class="pills"></div></fieldset>
-              <fieldset><legend data-t="build.size">Size</legend><div data-sizes class="pills"></div></fieldset>
-              <fieldset data-milk-field><legend data-t="build.milk">Milk</legend><div data-milks class="pills"></div></fieldset>
-              <fieldset><legend data-t="build.extras">Add</legend><div data-extras class="pills"></div></fieldset>
-              <div class="total">
-                <div><p id="b-summary" aria-live="polite"></p><output id="b-price"></output></div>
-                <button class="btn btn-ink" data-t="build.order">Order to take away</button>
-              </div>
-              <div id="b-done" hidden tabindex="-1" class="ticket">
-                <div><p data-t="build.num">Your number</p><p class="code" data-code></p></div>
-                <p data-t="build.ready">Ready in about 5 minutes. This is a demo, no real order was sent.</p>
-              </div>
-            </form>
+      <section id="build" class="bg-lime py-24 md:py-32" aria-labelledby="build-title">
+        <div class="mx-auto grid max-w-[1440px] grid-cols-1 gap-10 px-5 lg:grid-cols-2 lg:gap-16 lg:px-10">
+          <div class="lg:sticky lg:top-28 lg:self-start">
+            <h2 id="build-title" data-split class="font-display text-[clamp(2.6rem,6.4vw,5.6rem)] leading-[0.95]" data-t="build.title">Build your drink</h2>
+            <p class="mt-5 max-w-md text-choco/75" data-t="build.lead">Order ahead and pick it up without queueing. Show your number at the counter.</p>
+            <div class="mt-8 grid place-items-center rounded-[36px] bg-white py-10">
+              <svg viewBox="0 0 330 240" class="w-full max-w-[30rem] px-5" role="img" aria-label="A cup with the drink you picked" data-t-attr="aria-label:build.svg">
+                <defs>
+                  <clipPath id="cup-clip"><path d="M42 50h116l-12 160c-1 6-5 10-11 10H65c-6 0-10-4-11-10z" /></clipPath>
+                  <linearGradient id="glass" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".1" /><stop offset=".16" stop-color="#fff" stop-opacity=".55" /><stop offset=".3" stop-color="#fff" stop-opacity="0" /><stop offset=".86" stop-color="#2b1712" stop-opacity="0" /><stop offset="1" stop-color="#2b1712" stop-opacity=".16" /></linearGradient>
+                </defs>
+                <g id="cup" transform="translate(100 230) scale(.92) translate(-100 -230)">
+                  <path d="M158 80c22 0 26 46 0 52" fill="none" stroke="#ff4f8b" stroke-width="9" />
+                  <g clip-path="url(#cup-clip)">
+                    <rect x="0" y="0" width="200" height="240" fill="#fff0f5" />
+                    <rect id="l-syrup" x="0" y="220" width="200" height="0" fill="#c8791f" />
+                    <rect id="l-espresso" x="0" y="220" width="200" height="0" fill="#4a2a17" />
+                    <rect id="l-milk" x="0" y="220" width="200" height="0" fill="#f1d9b5" />
+                    <rect id="l-foam" x="0" y="220" width="200" height="0" fill="#fffaf0" />
+                    <g id="cinnamon" fill="#a5562a" style="transition: opacity .4s; opacity: 0"><circle cx="66" cy="4" r="1.7" /><circle cx="76" cy="8" r="1.3" /><circle cx="87" cy="3" r="1.9" /><circle cx="96" cy="9" r="1.4" /><circle cx="107" cy="4" r="1.7" /><circle cx="117" cy="8" r="1.3" /><circle cx="127" cy="3" r="1.8" /><circle cx="137" cy="8" r="1.3" /></g>
+                    <g id="ice" style="transition: opacity .5s"><rect x="70" y="70" width="26" height="26" rx="5" fill="#fff" opacity=".45" transform="rotate(12 83 83)" /><rect x="104" y="96" width="24" height="24" rx="5" fill="#fff" opacity=".4" transform="rotate(-8 116 108)" /><rect x="80" y="124" width="22" height="22" rx="5" fill="#fff" opacity=".35" /></g>
+                    <rect x="0" y="0" width="200" height="240" fill="url(#glass)" />
+                  </g>
+                  <path d="M42 50h116l-12 160c-1 6-5 10-11 10H65c-6 0-10-4-11-10z" fill="none" stroke="#ff4f8b" stroke-width="5" stroke-linejoin="round" />
+                  <rect x="34" y="44" width="132" height="10" rx="5" fill="#ff4f8b" />
+                </g>
+                <g id="cup-labels" class="cup-labels"></g>
+              </svg>
+            </div>
           </div>
+          <form id="builder" class="grid gap-7 self-start rounded-[36px] bg-white/70 p-6 md:p-10">
+            <fieldset><legend class="text-sm font-semibold" data-t="build.drink">Drink</legend><div data-drinks class="mt-3 flex flex-wrap gap-2"></div></fieldset>
+            <fieldset><legend class="text-sm font-semibold" data-t="build.size">Size</legend><div data-sizes class="mt-3 flex flex-wrap gap-2"></div></fieldset>
+            <fieldset data-milk-field class="transition-opacity"><legend class="text-sm font-semibold" data-t="build.milk">Milk</legend><div data-milks class="mt-3 flex flex-wrap gap-2"></div></fieldset>
+            <fieldset><legend class="text-sm font-semibold" data-t="build.extras">Add</legend><div data-extras class="mt-3 flex flex-wrap gap-2"></div></fieldset>
+            <div class="rounded-[24px] bg-milk p-5">
+              <p id="b-summary" class="text-choco/70" aria-live="polite"></p>
+              <div class="mt-3 flex flex-wrap items-center justify-between gap-4">
+                <output id="b-price" class="font-display text-4xl"></output>
+                <button class="btn btn-choco" data-t="build.order">Order to take away</button>
+              </div>
+            </div>
+            <div id="b-done" hidden tabindex="-1" class="rounded-[24px] bg-choco p-6 text-milk">
+              <p class="text-sm text-milk/60" data-t="build.num">Your number</p>
+              <p class="font-display text-6xl text-pink" data-code></p>
+              <p class="mt-2 text-milk/80" data-t="build.ready">Ready in about 5 minutes. This is a demo, no real order was sent.</p>
+            </div>
+          </form>
         </div>
       </section>
 
       <!-- Beans -->
-      <section id="beans" class="beans" aria-labelledby="beans-title">
-        <div class="wrap beans-head">
-          <h2 id="beans-title" data-split class="h1" data-t="beans.title">Roasted on Mondays</h2>
-          <p data-t="beans.lead">Small batches on a 5 kg roaster right behind the counter. Bags of 250 g at the till, ground for your brewer for free.</p>
+      <section id="beans" class="bg-choco py-24 text-milk md:py-32" aria-labelledby="beans-title">
+        <div class="mx-auto grid max-w-[1440px] grid-cols-1 gap-12 px-5 lg:grid-cols-12 lg:gap-8 lg:px-10">
+          <div class="lg:col-span-5">
+            <h2 id="beans-title" data-split class="font-display text-[clamp(2.6rem,6.4vw,5.6rem)] leading-[0.95]" data-t="beans.title">Roasted on Mondays</h2>
+            <p class="mt-6 max-w-md text-milk/70" data-t="beans.lead">Small batches on a 5 kg roaster right behind the counter. Bags of 250 g at the till, ground for your brewer for free.</p>
+            <div class="mt-10 overflow-hidden rounded-[32px]" data-reveal><img src="https://images.unsplash.com/photo-1511537190424-bbbab87ac5eb?auto=format&fit=crop&w=900&h=700&q=80" alt="Freshly roasted beans pouring into the cooling tray" data-t-attr="alt:beans.alt" class="aspect-[9/7] w-full object-cover" loading="lazy" /></div>
+          </div>
+          <div data-beans class="grid content-start gap-4 lg:col-span-6 lg:col-start-7 lg:pt-24"></div>
         </div>
-        <div class="wrap bags" data-beans></div>
       </section>
 
-      <!-- Photos -->
-      <section class="wall" data-wall aria-label="Photos from the cafe" data-t-attr="aria-label:gallery.label"></section>
+      <!-- Gallery -->
+      <section class="overflow-hidden py-24 md:py-32" aria-label="Photos from the cafe" data-t-attr="aria-label:gallery.label">
+        <div class="marquee pb-8" style="--marquee-speed: 60s">
+          <div class="marquee-track gap-4 pr-4" data-gallery></div>
+          <div class="marquee-track gap-4 pr-4" data-gallery aria-hidden="true"></div>
+        </div>
+      </section>
 
       <!-- Visit -->
-      <section id="visit" class="visit" aria-labelledby="visit-title">
-        <div class="wrap visit-grid">
-          <div>
-            <h2 id="visit-title" data-split class="h1" data-t="visit.title">Kostiantynivska Street, Podil</h2>
-            <p class="lead" data-t="visit.lead">Six minutes from Kontraktova Ploshcha metro. Bring your own cup and get 10 ₴ off.</p>
-            <div class="row">
-              <a class="btn btn-ink" href="https://www.openstreetmap.org/search?query=Kostiantynivska%20Street%20Kyiv" target="_blank" rel="noopener" data-t="visit.route">Get directions</a>
-              <a class="btn btn-ghost" href="mailto:hello@pinka.example" data-t="visit.write">Write to us</a>
+      <section id="visit" class="pb-24 md:pb-32" aria-labelledby="visit-title">
+        <div class="mx-auto max-w-[1440px] px-5 lg:px-10">
+          <div class="grid grid-cols-1 gap-4 lg:grid-cols-12">
+            <div class="rounded-[36px] bg-pink p-7 md:p-12 lg:col-span-7">
+              <h2 id="visit-title" data-split class="font-display text-[clamp(1.6rem,4.4vw,4rem)] leading-[0.98] [overflow-wrap:anywhere]" data-t="visit.title">Kostiantynivska Street, Podil</h2>
+              <p class="mt-6 max-w-md text-choco/75" data-t="visit.lead">Six minutes from Kontraktova Ploshcha metro. Bring your own cup and get 10 ₴ off.</p>
+              <div class="mt-10 flex flex-wrap gap-3">
+                <a class="btn btn-choco" href="https://www.openstreetmap.org/search?query=Kostiantynivska%20Street%20Kyiv" target="_blank" rel="noopener" data-t="visit.route">Get directions</a>
+                <a class="btn btn-white" href="mailto:hello@pinka.example" data-t="visit.write">Write to us</a>
+              </div>
+            </div>
+            <div class="rounded-[36px] bg-white p-7 md:p-12 lg:col-span-5">
+              <p class="flex items-center gap-2 font-medium"><span data-status-dot class="size-2.5 rounded-full"></span><span data-status></span></p>
+              <ul class="mt-6 grid gap-2 text-[15px]" data-hours></ul>
             </div>
           </div>
-          <div class="hours"><p class="status"><i data-status-dot></i><span data-status></span></p><ul data-hours></ul></div>
         </div>
       </section>
     </main>
 
-    <footer class="foot">
-      <p class="foot-word" aria-hidden="true">pinka</p>
-      <div class="wrap foot-row">
-        <p>© <span data-year>2026</span> Pinka. <span data-t="footer.demo">Demo website. Pinka is a fictional cafe. Cup, pouch and photos: Unsplash.</span></p>
-        <p><span data-t="footer.by">Design and development:</span> <a href="https://andriiafanasiev.github.io/portfolio/" data-t="footer.name">Andrii Levchenko</a></p>
+    <footer class="bg-choco text-milk">
+      <div class="mx-auto max-w-[1440px] px-5 pb-8 pt-16 lg:px-10">
+        <div class="grid grid-cols-1 gap-10 md:grid-cols-12">
+          <p class="font-display text-[clamp(4rem,14vw,12rem)] leading-[0.85] text-pink md:col-span-7">pinka</p>
+          <div class="grid grid-cols-2 gap-8 text-sm md:col-span-5 md:grid-cols-3 md:pt-6">
+            <div><p class="text-milk/50" data-t="footer.find">Find us</p><p class="mt-3 leading-relaxed" data-t="footer.address">Kostiantynivska St<br />Podil, Kyiv</p></div>
+            <div><p class="text-milk/50" data-t="footer.explore">Explore</p><ul class="mt-3 grid gap-2"><li><a class="link" href="#menu" data-t="nav.menu">Menu</a></li><li><a class="link" href="#beans" data-t="nav.beans">Beans</a></li></ul></div>
+            <div><p class="text-milk/50" data-t="footer.lang">Language</p><div class="lang mt-3" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="uk">UA</button></div></div>
+          </div>
+        </div>
+        <div class="mt-12 flex flex-col gap-3 border-t border-milk/10 pt-6 text-xs text-milk/50 md:flex-row md:items-center md:justify-between">
+          <p>© <span data-year>2026</span> Pinka. <span data-t="footer.demo">Demo website. Pinka is a fictional cafe, photos from Unsplash.</span></p>
+          <p><span data-t="footer.by">Design and development:</span> <a class="link text-milk/80" href="https://andriiafanasiev.github.io/portfolio/" data-t="footer.name">Andrii Levchenko</a></p>
+        </div>
       </div>
     </footer>
 
-    <div data-sticky-cta="#build" class="sticky-cta"><a href="#build" class="btn btn-ink" data-t="cta.order">Order ahead</a></div>
+    <div data-sticky-cta="#build" class="fixed inset-x-4 bottom-4 z-40 md:hidden">
+      <a href="#build" class="btn btn-choco w-full justify-center shadow-[0_20px_40px_-12px_rgba(43,23,18,.5)]" data-t="cta.order">Order ahead</a>
+    </div>
   </body>
 </html>
