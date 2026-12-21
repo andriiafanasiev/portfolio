@@ -15,8 +15,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..700&display=swap" rel="stylesheet" />
     <link rel="preconnect" href="https://images.unsplash.com" />
     <script>document.documentElement.classList.add('js')</script>
-    <script type="module" crossorigin src="./assets/index-DbqsHflU.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Yrm3VfLO.css">
+    <script type="module" crossorigin src="./assets/index-BgzqDDZb.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BbOhxLA2.css">
   </head>
   <body>
     <a href="#main" class="skip" data-t="skip">Skip to content</a>
@@ -49,16 +49,21 @@
     </div>
 
     <main id="main">
-      <!-- Opening: a fogged window. The name is written with a finger, the pointer wipes the glass, scroll slides it open -->
-      <section id="top" data-hero data-glass-door class="hero">
-        <div class="hero-pin">
-          <img class="scene" src="https://images.unsplash.com/photo-1781328487854-07a1600ab0a8?auto=format&fit=crop&w=2400&q=80" alt="A living room with glass walls in the middle of a forest" data-t-attr="alt:hero.alt" fetchpriority="high" />
-          <div class="warm" data-warm><p data-t="hero.warm">Warm in here, whatever is out there</p></div>
-          <div class="sash sash-l" data-sash="l"><canvas></canvas></div>
-          <div class="sash sash-r" data-sash="r"><canvas></canvas><i class="handle"></i></div>
-          <div class="hero-foot" data-foot>
-            <h1 data-t="hero.title">Windows and doors from our own factory in Dnipro</h1>
-            <div class="row"><a href="#calculator" class="btn btn-signal" data-magnetic data-t="cta.calc">Count the price</a><a href="#measure" class="btn btn-ink" data-t="cta.measure">Free measuring</a></div>
+      <!-- Opening: the room, the promise and a price for your size right away -->
+      <section id="top" data-hero class="hero">
+        <img class="hero-photo" src="https://images.unsplash.com/photo-1781328487854-07a1600ab0a8?auto=format&fit=crop&w=2400&q=82" alt="A living room with glass walls in the middle of a forest" data-t-attr="alt:hero.alt" fetchpriority="high" />
+        <div class="wrap hero-in">
+          <div class="hero-text">
+            <h1 data-split="load" data-t="hero.title">Windows and doors from our own factory in Dnipro</h1>
+            <p data-t="hero.lead">We make every frame ourselves and fit it with our own crew. Measuring is free, fitting takes one day.</p>
+            <div class="row"><a href="#measure" class="btn btn-signal" data-magnetic data-t="cta.measure">Free measuring</a><a href="#products" class="btn btn-glass" data-t="cta.products">See the products</a></div>
+          </div>
+          <div class="quick" data-quick>
+            <p class="quick-title" data-t="quick.title">Your window</p>
+            <label class="range"><span><span data-t="calc.width">Width</span><output data-quick-w></output></span><input type="range" name="width" min="500" max="3000" step="50" value="1800" /></label>
+            <label class="range"><span><span data-t="calc.height">Height</span><output data-quick-h></output></span><input type="range" name="height" min="500" max="2500" step="50" value="1500" /></label>
+            <p class="quick-price"><output data-quick-price></output><span data-t="quick.note">with fitting</span></p>
+            <a href="#calculator" class="btn btn-ink" data-t="quick.more">Pick the profile and colour</a>
           </div>
         </div>
       </section>
