@@ -1,4 +1,4 @@
-import{t as a,u as p,q as u,g as m,k as h,n as g}from"./chrome-Bxzilu-Y.js";const d=new URLSearchParams(location.search),e={cat:d.get("cat")||"all",concern:d.get("concern")||"",sort:"popular"};document.querySelector("[data-page]").innerHTML=`
+import{t as a,u as p,q as u,g as m,k as h,n as g}from"./chrome-BzrmK_Jk.js";const d=new URLSearchParams(location.search),e={cat:d.get("cat")||"all",concern:d.get("concern")||"",sort:"popular"};document.querySelector("[data-page]").innerHTML=`
 <section class="wrap shop-head">
   <h1 class="display text-[clamp(5rem,19vw,19rem)]" data-title></h1>
   <p class="muted mt-4 max-w-[52ch] text-[16px]" data-lead></p>

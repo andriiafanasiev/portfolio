@@ -1,4 +1,4 @@
-import{f as h,k as m,u as x,t as e,i as n,p as $,q as b,m as i,F as o,n as y,g as k,s as v}from"./chrome-Bxzilu-Y.js";const t=h(new URLSearchParams(location.search).get("id"))||m[0],p=x.find(a=>a.id===t.cat);document.title=`${e(t.name)}: Zillia`;const u=m.filter(a=>a.id!==t.id&&a.stock>0&&(a.cat===t.cat||a.concerns.some(s=>t.concerns.includes(s)))).slice(0,4),l=t.stock===0;document.querySelector("[data-page]").innerHTML=`
+import{f as h,k as m,u as x,t as e,i as n,p as $,q as b,m as i,F as o,n as y,g as k,s as v}from"./chrome-BzrmK_Jk.js";const t=h(new URLSearchParams(location.search).get("id"))||m[0],p=x.find(a=>a.id===t.cat);document.title=`${e(t.name)}: Zillia`;const u=m.filter(a=>a.id!==t.id&&a.stock>0&&(a.cat===t.cat||a.concerns.some(s=>t.concerns.includes(s)))).slice(0,4),l=t.stock===0;document.querySelector("[data-page]").innerHTML=`
 <section class="pdp">
   <div class="pdp-stage" data-stage style="--tile:${t.tile};--fig:${["#1a1716","#a8431f"].includes(t.tile)?"#e2b392":"#141211"}">
     <p class="pdp-fig" style="--n:${t.pct.length}" aria-hidden="true">${t.pct}</p>
