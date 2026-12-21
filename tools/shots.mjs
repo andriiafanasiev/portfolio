@@ -20,9 +20,9 @@ const DEVICES = {
 
 await rm('public/shots', { recursive: true, force: true });
 await mkdir('public/shots', { recursive: true });
-const browser = await chromium.launch();
+const started = Date.now();
 
-async function shoot(name, path, device, lang, place, storage = {}) {
+async function shoot(browser, name, path, device, lang, place, storage = {}) {
   const { width, ...opts } = DEVICES[device];
   const ctx = await browser.newContext({ ...opts, colorScheme: 'light', locale: lang === 'uk' ? 'uk-UA' : 'en-GB', timezoneId: 'Europe/Kyiv' });
   const page = await ctx.newPage();
@@ -31,7 +31,7 @@ async function shoot(name, path, device, lang, place, storage = {}) {
     Object.entries(s.session || {}).forEach(([k, v]) => sessionStorage.setItem(k, v));
   }, storage);
   // a fresh query string, so a just-deployed site is not served from the Pages cache
-  await page.goto(`${BASE}/${path}${path.includes('?') ? '&' : '?'}lang=${lang}&v=${Date.now()}`, { waitUntil: 'networkidle' });
+  await page.goto(`${BASE}/${path}${path.includes('?') ? '&' : '?'}lang=${lang}&v=${Date.now()}`, { waitUntil: 'load' });
   await page.evaluate(() => document.fonts.ready);
   if (place && place !== '0') {
     const [, sel, off] = place.match(/^(.+?)([+-][\d.]+)?$/);
@@ -47,18 +47,26 @@ async function shoot(name, path, device, lang, place, storage = {}) {
   await page.evaluate(() => Promise.all([...document.images].filter((i) => { const r = i.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight && r.width; }).map((i) => i.decode().catch(() => {}))));
   await page.waitForTimeout(place === '0' || !place ? 2400 : 900);
   await sharp(await page.screenshot()).resize({ width }).webp({ quality: 80 }).toFile(`public/shots/${name}.webp`);
-  console.log('shot', name);
+  console.log('shot', name, Math.round((Date.now() - started) / 1000) + 's');
   await ctx.close();
 }
 
+const jobs = [];
 for (const lang of ['uk', 'en']) {
   for (const [key, [repo, desktop, mobile]] of Object.entries(SITES))
     for (const [device, places] of [['desktop', desktop], ['mobile', mobile]])
       for (const [i, place] of places.entries()) {
         const page = place.includes('.html');
-        await shoot(`${key}-${device}-${i + 1}-${lang}`, `${repo}/${page ? place : ''}`, device, lang, page ? '0' : place);
+        jobs.push([`${key}-${device}-${i + 1}-${lang}`, `${repo}/${page ? place : ''}`, device, lang, page ? '0' : place]);
       }
   // the order desk of the Zillia shop, board view
-  await shoot(`zillia-crm-${lang}`, 'zillia-skincare/admin.html', 'desktop', lang, '0', { local: { 'zillia.view': 'board' }, session: { 'zillia.crm': '1' } });
+  jobs.push([`zillia-crm-${lang}`, 'zillia-skincare/admin.html', 'desktop', lang, '0', { local: { 'zillia.view': 'board' }, session: { 'zillia.crm': '1' } }]);
 }
-await browser.close();
+// four browsers side by side: the pages are heavy for a runner without a GPU
+await Promise.all(
+  Array.from({ length: 4 }, async () => {
+    const browser = await chromium.launch();
+    for (let job = jobs.shift(); job; job = jobs.shift()) await shoot(browser, ...job);
+    await browser.close();
+  }),
+);
