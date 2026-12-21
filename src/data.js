@@ -1,60 +1,70 @@
-// The five demo projects and the price list, in English and Ukrainian.
-import { lang } from './lib/i18n.js';
-
-// five desktop scenes and three phone ones per site, see tools/shots.mjs
-const shots = (key) => ({ desktop: [1, 2, 3, 4, 5].map((n) => (key === 'zillia' && n === 5 ? `zillia-crm-${lang}` : `${key}-desktop-${n}-${lang}`)), mobile: [1, 2, 3].map((n) => `${key}-mobile-${n}-${lang}`) });
-
-// bg / fg: colours the page takes while the project is on screen; bar: status bar of the phone mockup
+// The five demo projects shown in the Work section, in English and Ukrainian.
 export const cases = [
   {
-    key: 'pinka', repo: 'pinka-coffee', name: 'Pinka', ...shots('pinka'), second: 3, phone: 2,
-    bg: '#ffb3d1', fg: '#240a08', bar: '#e8112d', barTone: 'light',
-    niche: { en: 'Coffee shop', uk: 'Кавʼярня' },
+    key: 'pinka',
+    bar: '#ffc4d4', barTone: 'dark',
+    repo: 'pinka-coffee',
+    name: 'Pinka',
+    niche: { en: 'Coffee shop, Podil', uk: 'Кавʼярня, Поділ' },
     text: {
-      en: 'A real paper cup spins through the menu and changes colour with every drink. Guests build their own and see the order printed on the cup.',
-      uk: 'Справжній паперовий стаканчик крутиться крізь меню і змінює колір разом із напоєм. Гість збирає свій, і замовлення друкується просто на стакані.',
+      en: 'Loud pink and chunky type for a neighbourhood cafe. Guests build their drink, see the price and skip the queue.',
+      uk: 'Гучний рожевий і масивний шрифт для кавʼярні біля дому. Гість збирає напій, бачить ціну і забирає без черги.',
     },
-    features: { en: ['Drink builder', 'Order ahead', '"Open now" status'], uk: ['Конструктор напою', 'Замовлення наперед', 'Статус «відчинено»'] },
+    features: { en: ['Drink builder', 'Live "open now" status', 'Menu with tabs'], uk: ['Конструктор напою', 'Статус «відчинено» наживо', 'Меню з вкладками'] },
+    bg: '#ffc4d4', fg: '#2b1712', accent: '#ff4f8b',
   },
   {
-    key: 'winery', repo: 'kamiana-loza-winery', name: { en: 'Kamiana Loza', uk: 'Камʼяна Лоза' }, ...shots('winery'), second: 2, phone: 1,
-    bg: '#3a0812', fg: '#f1e9df', bar: '#394850', barTone: 'light',
-    niche: { en: 'Family winery', uk: 'Сімейна виноробня' },
+    key: 'winery',
+    bar: '#1f1916', barTone: 'light',
+    repo: 'kamiana-loza-winery',
+    name: 'Kamiana Loza',
+    niche: { en: 'Family winery, Odesa region', uk: 'Сімейна виноробня, Одещина' },
     text: {
-      en: 'The sun sets over the vineyard as you scroll. Then seven bottles slide past, and the whole room takes the colour of the wine.',
-      uk: 'Поки гортаєте, над виноградником сідає сонце. Далі повз проїжджають сім пляшок, і вся кімната забарвлюється в колір вина.',
+      en: 'A cellar-dark site for a winery with fifty years of history. Wines scroll sideways like a shelf and go straight into a cart.',
+      uk: 'Темний, як погріб, сайт для виноробні з пʼятдесятирічною історією. Вина гортаються вбік, як полиця, і одразу йдуть у кошик.',
     },
-    features: { en: ['Shop with a cart', 'Tasting booking', 'Delivery form'], uk: ['Магазин з кошиком', 'Бронювання дегустацій', 'Оформлення доставки'] },
+    features: { en: ['Wine shelf with cart', 'Tasting booking', 'A year in the vineyard'], uk: ['Полиця вин з кошиком', 'Бронювання дегустацій', 'Рік на виноградниках'] },
+    bg: '#1f1916', fg: '#f3efe8', accent: '#c49a5a',
   },
   {
-    key: 'zillia', repo: 'zillia-skincare', crm: 'admin.html', name: 'Zillia', ...shots('zillia'), second: `zillia-crm-${lang}`, phone: 1,
-    bg: '#c98f63', fg: '#141211', bar: '#c98f63', barTone: 'dark',
+    key: 'zillia',
+    bar: '#fffff5', barTone: 'dark',
+    repo: 'zillia-skincare',
+    crm: 'admin.html',
+    name: 'Zillia',
     niche: { en: 'Skincare shop with a CRM', uk: 'Магазин косметики з CRM' },
     text: {
-      en: 'A whole shop, not just a storefront: catalogue, cart and checkout with Nova Poshta, plus the CRM where every order lands and moves through statuses.',
-      uk: 'Цілий магазин, а не просто вітрина: каталог, кошик і оформлення з Новою Поштою, а ще CRM, куди падає кожне замовлення і рухається по статусах.',
+      en: 'A whole online shop, not just a storefront: catalogue, cart and checkout with Nova Poshta, plus the manager’s CRM where every order lands, gets a tracking number and moves through statuses.',
+      uk: 'Цілий інтернет-магазин, а не просто вітрина: каталог, кошик і оформлення з Новою Поштою, а ще CRM менеджера, куди падає кожне замовлення, отримує ТТН і рухається по статусах.',
     },
     features: { en: ['Catalogue and cart', 'Checkout with Nova Poshta', 'Order CRM'], uk: ['Каталог і кошик', 'Оформлення з Новою Поштою', 'CRM для замовлень'] },
+    bg: '#e7e9d4', fg: '#4a5b35', accent: '#8fa06a',
   },
   {
-    key: 'tsvit', repo: 'tsvit-therapy', name: { en: 'Tsvit', uk: 'Цвіт' }, ...shots('tsvit'), second: 2, phone: 1,
-    bg: '#ffd23f', fg: '#1d2a1c', bar: '#9f9f9a', barTone: 'light',
+    key: 'tsvit',
+    bar: '#eef1ec', barTone: 'dark',
+    repo: 'tsvit-therapy',
+    name: 'Tsvit',
     niche: { en: 'Psychotherapy practice', uk: 'Практика психотерапії' },
     text: {
-      en: 'A calm site for people who are nervous about the first session. The photo breathes with you, and one sentence with two blanks finds the right therapist.',
-      uk: 'Спокійний сайт для тих, хто хвилюється перед першою сесією. Фото дихає разом з вами, а одне речення з двома пропусками підбирає терапевта.',
+      en: 'Soft greens and plain words for people who are nervous about the first session. A matcher suggests a therapist by topic and format.',
+      uk: 'Мʼякі зелені кольори і прості слова для тих, хто хвилюється перед першою сесією. Підбір терапевта за темою і форматом.',
     },
-    features: { en: ['Therapist matcher', 'Call request', 'Crisis lines'], uk: ['Підбір терапевта', 'Запис на дзвінок', 'Кризові лінії'] },
+    features: { en: ['Therapist matcher', 'Breathing exercise', 'Booking with crisis lines'], uk: ['Підбір терапевта', 'Дихальна вправа', 'Запис і кризові лінії'] },
+    bg: '#eef1ec', fg: '#1f2b24', accent: '#3e5444',
   },
   {
-    key: 'rama', repo: 'rama-windows', name: 'RAMA', ...shots('rama'), second: 2, phone: 1,
-    bg: '#ff5a1f', fg: '#121416', bar: '#1b1e21', barTone: 'light',
-    niche: { en: 'Window factory', uk: 'Віконний завод' },
+    key: 'rama',
+    bar: '#16181b', barTone: 'light',
+    repo: 'rama-windows',
+    name: 'RAMA',
+    niche: { en: 'Window factory, Dnipro', uk: 'Віконний завод, Дніпро' },
     text: {
-      en: 'The name is written with a finger on fogged glass, and you can wipe the window yourself. The calculator gives a price before the measurer arrives.',
-      uk: 'Назва написана пальцем на запітнілому склі, і вікно можна протерти самому. Калькулятор дає ціну ще до приїзду замірника.',
+      en: 'Industrial graphite and signal yellow for a factory that sells on numbers. The calculator gives a price before the measurer arrives.',
+      uk: 'Графіт і сигнальний жовтий для заводу, що продає цифрами. Калькулятор дає ціну ще до приїзду замірника.',
     },
-    features: { en: ['Price calculator', 'Live window preview', 'Measuring request'], uk: ['Калькулятор ціни', 'Вікно наживо', 'Заявка на замір'] },
+    features: { en: ['Price calculator', 'Profile comparison', 'Measurement request'], uk: ['Калькулятор ціни', 'Порівняння профілів', 'Заявка на замір'] },
+    bg: '#16181b', fg: '#e8e8e5', accent: '#ffcc2b',
   },
 ];
 
