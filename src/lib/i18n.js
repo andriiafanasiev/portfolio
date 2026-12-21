@@ -1,47 +1,22 @@
-// Two languages: English in the HTML, Ukrainian from a dictionary. Ukrainian is the default here. The choice is kept in
-// localStorage (and can be forced with ?lang=uk); switching reloads so split headings re-measure.
-const KEY = 'lang';
-const param = new URLSearchParams(location.search).get('lang');
-let stored = null;
-try { stored = localStorage.getItem(KEY); } catch {}
-export const lang = param === 'uk' || param === 'en' ? param : stored === 'en' ? 'en' : 'uk';
-
-// t({ en, uk }) picks the current language; plain strings pass through
-export const t = (v) => (v && typeof v === 'object' ? v[lang] ?? v.en : v);
-
-// [data-t="key"] gets innerHTML from the dictionary; [data-t-attr="alt:key; aria-label:key"] sets attributes
-export function applyDict(dict) {
-  document.documentElement.lang = lang;
-  document.documentElement.classList.remove('i18n-pending');
-  if (lang === 'en') {
-    if (dict['meta.title.en']) document.title = dict['meta.title.en'];
-    return;
-  }
-  document.querySelectorAll('[data-t]').forEach((el) => {
-    const v = dict[el.dataset.t];
-    if (v != null) el.innerHTML = v;
-  });
-  document.querySelectorAll('[data-t-attr]').forEach((el) => {
-    el.dataset.tAttr.split(';').forEach((pair) => {
-      const [attr, key] = pair.split(':').map((s) => s.trim());
-      if (attr && dict[key] != null) el.setAttribute(attr, dict[key]);
-    });
-  });
-  if (dict['meta.title']) document.title = dict['meta.title'];
-  const desc = document.querySelector('meta[name="description"]');
-  if (desc && dict['meta.description']) desc.setAttribute('content', dict['meta.description']);
-}
-
-// Buttons [data-lang="en|uk"] switch the language
+const url = new URL(location.href);
+let saved;
+try {
+  saved = localStorage.getItem('portfolio.lang') || localStorage.getItem('lang');
+} catch {}
+export const lang = (url.searchParams.get('lang') || saved) === 'en' ? 'en' : 'uk';
+export const t = (item) => item[lang];
 export function langSwitch() {
-  document.querySelectorAll('[data-lang]').forEach((b) => {
-    b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
-    b.addEventListener('click', () => {
-      if (b.dataset.lang === lang) return;
-      try { localStorage.setItem(KEY, b.dataset.lang); } catch {}
-      const url = new URL(location.href);
-      url.searchParams.delete('lang');
-      location.replace(url.toString());
-    });
-  });
+  document.documentElement.lang = lang;
+  for (const button of document.querySelectorAll('[data-lang]')) {
+    button.setAttribute('aria-pressed', String(lang === button.dataset.lang));
+    button.onclick = () => {
+      if (lang === button.dataset.lang) return;
+      try {
+        localStorage.setItem('portfolio.lang', button.dataset.lang);
+      } catch {}
+      const target = new URL(location.href);
+      target.searchParams.set('lang', button.dataset.lang);
+      location.replace(target.href);
+    };
+  }
 }
