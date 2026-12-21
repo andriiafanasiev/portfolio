@@ -2,54 +2,63 @@
 // Run by .github/workflows/shots.yml; locally: npm i playwright sharp && npx playwright install chromium && node tools/shots.mjs
 import { chromium } from 'playwright';
 import sharp from 'sharp';
-import { mkdir } from 'node:fs/promises';
+import { mkdir, rm } from 'node:fs/promises';
 
 const BASE = 'https://andriiafanasiev.github.io';
-// Every demo gets a desktop and a phone first screen: <key>-desktop, <key>-mobile
-const SITES = [
-  ['zillia', 'zillia-skincare'],
-  ['winery', 'kamiana-loza-winery'],
-  ['tsvit', 'tsvit-therapy'],
-  ['rama', 'rama-windows'],
-  ['pinka', 'pinka-coffee'],
-];
-const SHOTS = SITES.flatMap(([key, site]) => [
-  [`${key}-desktop`, site, null, 'desktop'],
-  [`${key}-mobile`, site, null, 'phone'],
-]);
-// Zillia's case shows the shop on the phone and its order CRM (board view) on the laptop
-SHOTS.push(['zillia-crm', 'zillia-skincare/admin.html', null, 'desktop', { 'zillia.view': 'board' }, { 'zillia.crm': '1' }]);
+// key: [repo, desktop places, phone places]. A place is "0", "#id" or ".class" plus an optional offset in screens
+const SITES = {
+  pinka: ['pinka-coffee', ['0', '0+2.45', '#build', '.bags-0.12'], ['0', '0+1.35', '#build']],
+  winery: ['kamiana-loza-winery', ['0', '#wines+0.02', '#wines+3.6', '.seasons-0.07'], ['0', '#wines+0.02', '#wines+3.6']],
+  zillia: ['zillia-skincare', ['0', '#routine', '.cards-0.12', 'product.html?id=vitamin-c-serum'], ['0', 'product.html?id=ceramide-cream', '#routine']],
+  tsvit: ['tsvit-therapy', ['0', '#how+1.7', '.matches-0.35', '#book'], ['0', '#match', '#how+1.7']],
+  rama: ['rama-windows', ['0', '#calculator', '#process+2', '0+1.45'], ['0', '#calculator', '#process+2']],
+};
 const DEVICES = {
-  desktop: { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1, width: 1440 },
-  phone: { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, width: 780, isMobile: true, hasTouch: true },
+  desktop: { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1, width: 1200 },
+  mobile: { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, width: 640, isMobile: true, hasTouch: true },
 };
 
+await rm('public/shots', { recursive: true, force: true });
 await mkdir('public/shots', { recursive: true });
 const browser = await chromium.launch();
-for (const [name, site, section, device, local, session] of SHOTS) {
+
+async function shoot(name, path, device, lang, place, storage = {}) {
   const { width, ...opts } = DEVICES[device];
-  const ctx = await browser.newContext({ ...opts, reducedMotion: 'reduce', colorScheme: 'light', locale: 'en-US', timezoneId: 'Europe/Kyiv' });
+  const ctx = await browser.newContext({ ...opts, colorScheme: 'light', locale: lang === 'uk' ? 'uk-UA' : 'en-GB', timezoneId: 'Europe/Kyiv' });
   const page = await ctx.newPage();
-  if (local || session)
-    await page.addInitScript(([l, s]) => {
-      Object.entries(l || {}).forEach(([k, v]) => localStorage.setItem(k, v));
-      Object.entries(s || {}).forEach(([k, v]) => sessionStorage.setItem(k, v));
-    }, [local, session]);
+  await page.addInitScript((s) => {
+    Object.entries(s.local || {}).forEach(([k, v]) => localStorage.setItem(k, v));
+    Object.entries(s.session || {}).forEach(([k, v]) => sessionStorage.setItem(k, v));
+  }, storage);
   // a fresh query string, so a just-deployed site is not served from the Pages cache
-  await page.goto(`${BASE}/${site}${site.includes('.html') ? '' : '/'}?lang=en&v=${Date.now()}`, { waitUntil: 'networkidle' });
+  await page.goto(`${BASE}/${path}${path.includes('?') ? '&' : '?'}lang=${lang}&v=${Date.now()}`, { waitUntil: 'networkidle' });
   await page.evaluate(() => document.fonts.ready);
-  // the hero photo is the first thing in every shot: wait until it is decoded, not just requested
-  await page.evaluate(() => Promise.all([...document.querySelectorAll('img[fetchpriority="high"]')].map((i) => i.decode().catch(() => {}))));
-  if (section) {
-    await page.evaluate((id) => window.scrollTo(0, document.querySelector(id).getBoundingClientRect().top + scrollY), section);
-    await page.waitForTimeout(800);
-    // lazy photos in view: wait until they have loaded
-    await page.evaluate(() => Promise.all([...document.images].filter((i) => !i.complete).map((i) => new Promise((r) => { i.onload = i.onerror = r; }))));
+  if (place && place !== '0') {
+    const [, sel, off] = place.match(/^(.+?)([+-][\d.]+)?$/);
+    const to = await page.evaluate(([s, o]) => (s === '0' ? 0 : document.querySelector(s).getBoundingClientRect().top + scrollY) + o * innerHeight, [sel, Number(off || 0)]);
+    // walk there, so lazy photos and scroll-driven scenes have time to follow
+    const from = await page.evaluate(() => scrollY);
+    for (let i = 1; i <= 12; i++) {
+      await page.evaluate((y) => window.scrollTo({ top: y, behavior: 'instant' }), from + ((to - from) * i) / 12);
+      await page.waitForTimeout(140);
+    }
   }
-  await page.waitForTimeout(1200);
-  const png = await page.screenshot();
-  await sharp(png).resize({ width }).webp({ quality: 82 }).toFile(`public/shots/${name}.webp`);
+  await page.waitForTimeout(2600);
+  await page.evaluate(() => Promise.all([...document.images].filter((i) => { const r = i.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight && r.width; }).map((i) => i.decode().catch(() => {}))));
+  await page.waitForTimeout(place === '0' || !place ? 2400 : 900);
+  await sharp(await page.screenshot()).resize({ width }).webp({ quality: 80 }).toFile(`public/shots/${name}.webp`);
   console.log('shot', name);
   await ctx.close();
+}
+
+for (const lang of ['uk', 'en']) {
+  for (const [key, [repo, desktop, mobile]] of Object.entries(SITES))
+    for (const [device, places] of [['desktop', desktop], ['mobile', mobile]])
+      for (const [i, place] of places.entries()) {
+        const page = place.includes('.html');
+        await shoot(`${key}-${device}-${i + 1}-${lang}`, `${repo}/${page ? place : ''}`, device, lang, page ? '0' : place);
+      }
+  // the order desk of the Zillia shop, board view
+  await shoot(`zillia-crm-${lang}`, 'zillia-skincare/admin.html', 'desktop', lang, '0', { local: { 'zillia.view': 'board' }, session: { 'zillia.crm': '1' } });
 }
 await browser.close();
