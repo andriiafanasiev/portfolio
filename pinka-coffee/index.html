@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Pinka · Coffee & croissants on Podil, Kyiv</title>
+    <meta name="description" content="Specialty coffee roasted every Monday, breakfast all day and croissants out of the oven at 7:30. Kostiantynivska Street, Podil, Kyiv." />
+    <meta name="theme-color" content="#ffb3d1" />
+    <meta property="og:title" content="Pinka · Coffee on Podil" />
+    <meta property="og:description" content="Our own roast, breakfast all day and croissants at 7:30." />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Onest:wght@400;500;600&family=Unbounded:wght@700;800;900&display=swap" rel="stylesheet" />
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <script>document.documentElement.classList.add('js')</script>
+    <script type="module" crossorigin src="./assets/index-klMw1dSk.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-ZMhW-jUx.css">
+  </head>
+  <body>
+    <a href="#main" class="skip" data-t="skip">Skip to content</a>
+
+    <header data-header class="top">
+      <a href="#top" class="logo" aria-label="Pinka">pinka</a>
+      <nav class="nav" aria-label="Main">
+        <a href="#menu" data-t="nav.menu">Menu</a>
+        <a href="#build" data-t="nav.build">Build a drink</a>
+        <a href="#beans" data-t="nav.beans">Beans</a>
+        <a href="#visit" data-t="nav.visit">Visit</a>
+      </nav>
+      <div class="top-right">
+        <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="uk">UA</button></div>
+        <a href="#build" class="btn btn-ink top-cta" data-t="cta.order">Order ahead</a>
+        <button type="button" data-menu-btn aria-expanded="false" aria-controls="menu-panel" aria-label="Open menu" class="burger"><span class="bar"></span><span class="bar"></span></button>
+      </div>
+    </header>
+
+    <div id="menu-panel" data-menu class="sheet">
+      <nav aria-label="Mobile">
+        <span><a data-menu-item href="#menu" data-t="nav.menu">Menu</a></span>
+        <span><a data-menu-item href="#build" data-t="nav.build">Build a drink</a></span>
+        <span><a data-menu-item href="#beans" data-t="nav.beans">Beans</a></span>
+        <span><a data-menu-item href="#visit" data-t="nav.visit">Visit</a></span>
+      </nav>
+      <div class="sheet-foot"><span class="status"><i data-status-dot></i><span data-status></span></span><div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="uk">UA</button></div></div>
+    </div>
+
+    <main id="main">
+      <!-- One cup, five scenes: the wordmark first, then four drinks as you scroll -->
+      <section id="top" data-hero data-stage class="stage">
+        <div class="stage-pin">
+          <h1 class="sr-only" data-t="hero.title">Pinka: coffee, croissants and slow mornings on Podil</h1>
+          <div class="word" data-word aria-hidden="true"><span>pin</span><span>ka</span></div>
+          <div class="names" data-names aria-hidden="true"></div>
+          <div class="cup-wrap" data-cup-wrap><div class="cup" data-cup="hero"></div></div>
+          <div class="hero-copy" data-scene="0">
+            <p class="lead" data-t="hero.lead">Our own roast every Monday, croissants at 7:30 and breakfast all day. Order ahead and skip the queue.</p>
+            <div class="row"><a href="#build" class="btn btn-ink" data-magnetic data-t="cta.order">Order ahead</a><a href="#menu" class="btn btn-ghost" data-t="cta.menu">See the menu</a></div>
+          </div>
+          <div class="hero-side" data-scene="0"><span class="status"><i data-status-dot></i><span data-status>Open</span></span><p data-t="hero.place">Kostiantynivska St,<br />Podil, Kyiv</p></div>
+          <div data-drink-cards></div>
+          <div class="dots" data-dots aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <!-- Menu -->
+      <section id="menu" class="menu" aria-labelledby="menu-title">
+        <div class="wrap">
+          <h2 id="menu-title" data-split class="h1" data-t="menu.title">The menu</h2>
+          <div data-tabs>
+            <div class="menu-bar">
+              <div role="tablist" aria-label="Menu sections" data-t-attr="aria-label:menu.sections" data-menu-tabs class="tabs"></div>
+              <p data-t="menu.lead">Oat or almond milk at no extra cost. Breakfast is served all day.</p>
+            </div>
+            <div data-menu-panels></div>
+          </div>
+        </div>
+        <div class="peek" data-peek aria-hidden="true"></div>
+      </section>
+
+      <!-- Builder -->
+      <section id="build" class="build" data-build aria-labelledby="build-title">
+        <div class="wrap build-grid">
+          <div class="build-cup"><div class="cup" data-cup="build" role="img" aria-label="A paper cup with your order printed on it" data-t-attr="aria-label:build.svg"></div></div>
+          <div class="build-side">
+            <h2 id="build-title" data-split class="h1" data-t="build.title">Your order, printed on the cup</h2>
+            <form id="builder">
+              <fieldset><legend data-t="build.drink">Drink</legend><div data-drinks class="pills"></div></fieldset>
+              <fieldset><legend data-t="build.size">Size</legend><div data-sizes class="pills"></div></fieldset>
+              <fieldset data-milk-field><legend data-t="build.milk">Milk</legend><div data-milks class="pills"></div></fieldset>
+              <fieldset><legend data-t="build.extras">Add</legend><div data-extras class="pills"></div></fieldset>
+              <div class="total">
+                <div><p id="b-summary" aria-live="polite"></p><output id="b-price"></output></div>
+                <button class="btn btn-ink" data-t="build.order">Order to take away</button>
+              </div>
+              <div id="b-done" hidden tabindex="-1" class="ticket">
+                <div><p data-t="build.num">Your number</p><p class="code" data-code></p></div>
+                <p data-t="build.ready">Ready in about 5 minutes. This is a demo, no real order was sent.</p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- Beans -->
+      <section id="beans" class="beans" aria-labelledby="beans-title">
+        <div class="wrap beans-head">
+          <h2 id="beans-title" data-split class="h1" data-t="beans.title">Roasted on Mondays</h2>
+          <p data-t="beans.lead">Small batches on a 5 kg roaster right behind the counter. Bags of 250 g at the till, ground for your brewer for free.</p>
+        </div>
+        <div class="wrap bags" data-beans></div>
+      </section>
+
+      <!-- Photos -->
+      <section class="wall" data-wall aria-label="Photos from the cafe" data-t-attr="aria-label:gallery.label"></section>
+
+      <!-- Visit -->
+      <section id="visit" class="visit" aria-labelledby="visit-title">
+        <div class="wrap visit-grid">
+          <div>
+            <h2 id="visit-title" data-split class="h1" data-t="visit.title">Kostiantynivska Street, Podil</h2>
+            <p class="lead" data-t="visit.lead">Six minutes from Kontraktova Ploshcha metro. Bring your own cup and get 10 ₴ off.</p>
+            <div class="row">
+              <a class="btn btn-ink" href="https://www.openstreetmap.org/search?query=Kostiantynivska%20Street%20Kyiv" target="_blank" rel="noopener" data-t="visit.route">Get directions</a>
+              <a class="btn btn-ghost" href="mailto:hello@pinka.example" data-t="visit.write">Write to us</a>
+            </div>
+          </div>
+          <div class="hours"><p class="status"><i data-status-dot></i><span data-status></span></p><ul data-hours></ul></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p class="foot-word" aria-hidden="true">pinka</p>
+      <div class="wrap foot-row">
+        <p>© <span data-year>2026</span> Pinka. <span data-t="footer.demo">Demo website. Pinka is a fictional cafe. Cup, pouch and photos: Unsplash.</span></p>
+        <p><span data-t="footer.by">Design and development:</span> <a href="https://andriiafanasiev.github.io/portfolio/" data-t="footer.name">Andrii Levchenko</a></p>
+      </div>
+    </footer>
+
+    <div data-sticky-cta="#build" class="sticky-cta"><a href="#build" class="btn btn-ink" data-t="cta.order">Order ahead</a></div>
+  </body>
+</html>
