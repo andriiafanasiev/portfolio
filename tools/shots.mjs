@@ -7,11 +7,11 @@ import { mkdir, rm } from 'node:fs/promises';
 const BASE = 'https://andriiafanasiev.github.io';
 // key: [repo, desktop places, phone places]. A place is "0", "#id" or ".class" plus an optional offset in screens
 const SITES = {
-  pinka: ['pinka-coffee', ['0', '0+2.45', '#build', '.bags-0.12'], ['0', '0+1.35', '#build']],
-  winery: ['kamiana-loza-winery', ['0', '#wines+0.02', '#wines+3.6', '.seasons-0.07'], ['0', '#wines+0.02', '#wines+3.6']],
+  pinka: ['pinka-coffee', ['0', '0+2.45', '#build', '.bags-0.12', '#menu'], ['0', '0+1.35', '#build']],
+  winery: ['kamiana-loza-winery', ['0', '#wines+0.02', '#wines+3.6', '.seasons-0.07', '.story+0.14'], ['0', '#wines+0.02', '#wines+3.6']],
   zillia: ['zillia-skincare', ['0', '#routine', '.cards-0.12', 'product.html?id=vitamin-c-serum'], ['0', 'product.html?id=ceramide-cream', '#routine']],
-  tsvit: ['tsvit-therapy', ['0', '#how+1.7', '.matches-0.35', '#book'], ['0', '#match', '#how+1.7']],
-  rama: ['rama-windows', ['0', '#calculator', '#process+2', '0+1.45'], ['0', '#calculator', '#process+2']],
+  tsvit: ['tsvit-therapy', ['0', '#how+1.7', '.matches-0.35', '#book', '#prices+0.05'], ['0', '#match', '#how+1.7']],
+  rama: ['rama-windows', ['0', '#calculator', '#process+2', '0+1.45', '.houses-0.09'], ['0', '#calculator', '#process+2']],
 };
 const DEVICES = {
   desktop: { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1, width: 1200 },
