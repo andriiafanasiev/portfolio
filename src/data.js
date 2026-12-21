@@ -15,7 +15,7 @@ export const cases = [
   },
   {
     key: 'winery',
-    bar: '#1f1916', barTone: 'light',
+    bar: '#263338', barTone: 'light',
     repo: 'kamiana-loza-winery',
     name: 'Kamiana Loza',
     niche: { en: 'Family winery, Odesa region', uk: 'Сімейна виноробня, Одещина' },
@@ -42,7 +42,7 @@ export const cases = [
   },
   {
     key: 'tsvit',
-    bar: '#4d4133', barTone: 'light',
+    bar: '#5a4732', barTone: 'light',
     repo: 'tsvit-therapy',
     name: 'Tsvit',
     niche: { en: 'Psychotherapy practice', uk: 'Практика психотерапії' },
@@ -55,7 +55,7 @@ export const cases = [
   },
   {
     key: 'rama',
-    bar: '#1f1c19', barTone: 'light',
+    bar: '#37312a', barTone: 'light',
     repo: 'rama-windows',
     name: 'RAMA',
     niche: { en: 'Window factory, Dnipro', uk: 'Віконний завод, Дніпро' },
