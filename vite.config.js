@@ -1,16 +1,19 @@
 import { defineConfig } from 'vite';
-import { render } from './src/layout.js';
+import { readdirSync } from 'node:fs';
+import { resolve } from 'node:path';
+import tailwindcss from '@tailwindcss/vite';
 
-// Include navigation, real project links, rates and FAQ in the first response.
+// Every .html file in the project root is a page
+const pages = Object.fromEntries(
+  readdirSync(__dirname)
+    .filter((f) => f.endsWith('.html'))
+    .map((f) => [f.replace('.html', ''), resolve(__dirname, f)]),
+);
+
 export default defineConfig({
+  // Relative base so the build works on GitHub Pages under /<repo>/
   base: './',
-  plugins: [
-    {
-      name: 'prerender-portfolio',
-      apply: 'build',
-      transformIndexHtml(html) {
-        return html.replace('<div id="page"></div>', () => `<div id="page">${render('uk').markup}</div>`);
-      },
-    },
-  ],
+  plugins: [tailwindcss()],
+  // three.js is lazy-loaded for the hero blob only, so its chunk may stay over the default warning size
+  build: { rollupOptions: { input: pages }, chunkSizeWarningLimit: 700 },
 });

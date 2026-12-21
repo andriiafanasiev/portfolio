@@ -1,122 +1,133 @@
 import './style.css';
-import { cases } from './data.js';
-import { lang, t, langSwitch } from './lib/i18n.js';
-import { render } from './layout.js';
-const { markup, shot, work, L, num, name } = render(lang);
-if (lang === 'en' || !document.getElementById('page').firstElementChild) {
-  document.getElementById('page').innerHTML = markup;
-}
-if (lang === 'en') {
-  document.title = name + ' · Websites and Telegram bots for small businesses';
-  document.querySelector('[name=description]').content =
-    'Independent front-end developer from Ukraine. Explore five interactive websites and get a quote for your project.';
-}
-langSwitch();
+import { applyDict, langSwitch, t, lang } from './lib/i18n.js';
+import { uk } from './uk.js';
+import { cases, services } from './data.js';
+import { initUI } from './lib/ui.js';
+import { initMotion, gsap, ScrollTrigger, reduced } from './lib/motion.js';
 
-const menu = document.querySelector('[data-menu-btn]');
-function toggleMenu(open) {
-  menu.setAttribute('aria-expanded', String(open));
-  document.querySelector('#links').classList.toggle('open', open);
-}
-menu.onclick = () => toggleMenu(menu.getAttribute('aria-expanded') !== 'true');
-document.addEventListener('click', (e) => {
-  if (!e.target.closest('[data-menu-btn]')) toggleMenu(false);
+applyDict(uk);
+const L = (en, ukText) => (lang === 'uk' ? ukText : en);
+const shot = (name) => `./shots/${name}.webp`;
+const live = (repo, path = '') => `https://andriiafanasiev.github.io/${repo}/${path}${lang === 'uk' ? '?lang=uk' : ''}`;
+
+// An iPhone: bezel, Dynamic Island, status bar in the site's own colour, then the screenshot
+const icons = '<svg viewBox="0 0 66 12" aria-hidden="true"><g fill="currentColor"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="4.5" y="6" width="3" height="6" rx=".8"/><rect x="9" y="3.5" width="3" height="8.5" rx=".8"/><rect x="13.5" y="1" width="3" height="11" rx=".8"/><path d="M29 3.2a10 10 0 0 1 13 0l-1.4 1.5a8 8 0 0 0-10.2 0zm2.6 2.8a6 6 0 0 1 7.8 0L38 7.5a4 4 0 0 0-5 0zm2.6 2.8a2.2 2.2 0 0 1 2.6 0l-1.3 1.5z"/><rect x="47" y="1.5" width="16" height="9" rx="2.6" fill="none" stroke="currentColor" stroke-opacity=".45"/><rect x="48.6" y="3.1" width="12.8" height="5.8" rx="1.4"/><rect x="63.8" y="4.3" width="1.6" height="3.4" rx=".8" opacity=".45"/></g></svg>';
+const phone = (c, attrs = '', imgAttrs = 'loading="lazy"', alt = '', cls = '') =>
+  `<div class="phone${cls}" ${attrs}><div class="phone-body"><div class="phone-screen" style="--bar:${c.bar}" data-tone="${c.barTone}"><div class="phone-status" aria-hidden="true"><span>9:41</span>${icons}</div><span class="phone-island" aria-hidden="true"></span><img src="${shot(`${c.key}-mobile`)}" alt="${alt}" ${imgAttrs} draggable="false" /></div></div></div>`;
+
+// Hero stage: five phones rising from the bottom edge, Pinka in the middle
+const fan = [
+  { key: 'tsvit', x: 14, y: -30, r: -12 },
+  { key: 'zillia', x: 32, y: -14, r: -6 },
+  { key: 'pinka', x: 50, y: -6, r: 0, z: 5 },
+  { key: 'winery', x: 68, y: -14, r: 6 },
+  { key: 'rama', x: 86, y: -30, r: 12 },
+];
+document.querySelector('[data-fan]').innerHTML = fan
+  .map((p, i) => {
+    const c = cases.find((x) => x.key === p.key);
+    const edge = i === 0 || i === 4 ? ' fan-edge' : '';
+    const style = `style="left:${p.x}%;bottom:${p.y}%;translate:-50% 0;rotate:${p.r}deg;z-index:${p.z || 3 - Math.abs(2 - i)}"`;
+    return phone(c, style, i === 2 ? 'fetchpriority="high"' : 'loading="lazy"', '', edge);
+  })
+  .join('');
+
+// Marquee
+const words = L(['Landing pages', 'Online booking', 'Shops with a CRM', 'Price calculators', 'Telegram bots', 'EN / UA sites'], ['Лендінги', 'Онлайн-запис', 'Магазини з CRM', 'Калькулятори ціни', 'Telegram-боти', 'Сайти EN / UA']);
+document.querySelectorAll('[data-marquee]').forEach(
+  (el) => (el.innerHTML = words.map((w) => `<span class="flex items-center gap-10 whitespace-nowrap">${w}<span class="mq-orb"></span></span>`).join('')),
+);
+
+// Services, which are also the price list
+const money = (s) => (s.uk === null ? L('Price after a chat', 'Ціна після розмови') : lang === 'uk' ? `${L('from', 'від')} ${s.uk.toLocaleString('uk-UA')} ₴` : `from $${s.en}`);
+document.querySelector('[data-services]').innerHTML = services
+  .map(
+    (s, i) => `
+  <article class="svc">
+    <span class="svc-n grad">0${i + 1}</span>
+    <h3 class="svc-name">${t(s.name)}</h3>
+    <div><p class="text-ink/65">${t(s.text)}</p><ul class="svc-tags">${t(s.tags).map((x) => `<li>${x}</li>`).join('')}</ul></div>
+    <div class="lg:text-right"><p class="svc-price">${money(s)}</p><p class="mt-1 text-sm text-ink/50">${t(s.time)}</p></div>
+  </article>`,
+  )
+  .join('');
+
+// Work: one big dark card per site
+const track = document.querySelector('[data-work-track]');
+track.innerHTML = cases
+  .map(
+    (c, i) => `
+  <article class="case" style="--accent:${c.accent === '#5e3036' ? '#b0707a' : c.accent}">
+    <div class="case-laptop" aria-hidden="true"><div class="screen"><img src="${shot(`${c.key}-${c.crm ? 'crm' : 'desktop'}`)}" alt="" loading="lazy" draggable="false" /></div></div>
+    ${phone(c, '', 'loading="lazy"', '')}
+    <div class="case-shade"></div>
+    <p class="case-meta"><span>0${i + 1} / 0${cases.length}</span><span>${t(c.niche)}</span></p>
+    <div class="case-name"><h3>${c.name}</h3><p>${t(c.features).join(', ')}</p>${c.crm ? `<div class="case-links"><a href="${live(c.repo)}" target="_blank" rel="noopener">${L('Open the shop', 'Відкрити магазин')} ↗</a><a href="${live(c.repo, c.crm)}" target="_blank" rel="noopener">${L('Open the CRM', 'Відкрити CRM')} ↗</a></div>` : ''}</div>
+    <a class="case-go" href="${live(c.repo)}" target="_blank" rel="noopener" aria-label="${L(`Open ${c.name} live`, `Відкрити ${c.name}`)}">↗</a>
+  </article>`,
+  )
+  .join('');
+
+const step = () => track.querySelector('.case').offsetWidth + 16;
+document.querySelector('[data-work-prev]')?.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
+document.querySelector('[data-work-next]')?.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
+
+// drag to scroll on desktop
+let drag = null;
+track.addEventListener('pointerdown', (e) => {
+  if (e.pointerType !== 'mouse' || e.target.closest('a')) return;
+  drag = { x: e.clientX, left: track.scrollLeft, moved: false };
+  track.classList.add('is-dragging');
 });
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
-    toggleMenu(false);
-    menu.focus();
-  }
+window.addEventListener('pointermove', (e) => {
+  if (!drag) return;
+  const dx = e.clientX - drag.x;
+  if (Math.abs(dx) > 4) drag.moved = true;
+  track.scrollLeft = drag.left - dx;
+});
+window.addEventListener('pointerup', () => {
+  if (!drag) return;
+  drag = null;
+  track.classList.remove('is-dragging');
 });
 
-const gallery = document.querySelector('.show');
-const sheets = [...document.querySelectorAll('.sheet')];
-let active = 0;
-function step(n) {
-  active = (active + n + cases.length) % cases.length;
-  sheets.forEach((sheet, i) => {
-    const position = (i - active + cases.length) % cases.length;
-    sheet.dataset.position = String(position);
-    sheet.inert = position !== 0;
-  });
-  const c = cases[active];
-  gallery.querySelector('[data-current]').innerHTML = `<small>${num(active)} / 05</small> ${t(c.name)}`;
-}
-step(0);
-gallery.querySelector('[data-prev]').onclick = () => step(-1);
-gallery.querySelector('[data-next]').onclick = () => step(1);
-gallery.onkeydown = (e) => {
-  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-    const onSlide = e.target.matches('.sheet');
-    step(e.key === 'ArrowRight' ? 1 : -1);
-    if (onSlide) sheets[active].focus();
-  }
+// Process: the step in the middle of the screen is sharp and drives the visual on the right
+const steps = [...document.querySelectorAll('[data-step]')];
+const visuals = [...document.querySelectorAll('[data-vis]')];
+const activate = (n) => {
+  steps.forEach((s) => s.classList.toggle('is-active', s.dataset.step === String(n)));
+  visuals.forEach((v) => v.classList.toggle('is-active', v.dataset.vis === String(n)));
 };
-let start;
-gallery.addEventListener(
-  'touchstart',
-  (e) => {
-    start = e.touches[0];
-  },
-  { passive: true },
-);
-gallery.addEventListener(
-  'touchend',
-  (e) => {
-    if (!start || !e.changedTouches[0]) return;
-    const dx = e.changedTouches[0].clientX - start.clientX;
-    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(e.changedTouches[0].clientY - start.clientY))
-      step(dx > 0 ? -1 : 1);
-    start = null;
-  },
-  { passive: true },
-);
-const dialog = document.querySelector('dialog');
-function preview(key) {
-  const c = cases.find((row) => row.key === key);
-  const views = { desktop: L('Комп’ютер', 'Desktop'), mobile: L('Телефон', 'Phone') };
-  if (c.crm) views.crm = 'CRM';
-  dialog.innerHTML = `<div class="modal">
- <div class="caption"><h3 id="project-name">${t(c.name)}</h3><button data-dismiss aria-label="${L('Закрити', 'Close')}">×</button></div>
- <p>${t(c.text)}</p>
- <div class="tools"><div>${Object.entries(views)
-   .map(([k, label]) => `<button data-view="${k}">${label}</button>`)
-   .join('')}</div>${work(c)}</div>
- <div class="preview" style="--tint:${c.bg}"><img></div>
- </div>`;
-  function view(mode) {
-    dialog
-      .querySelectorAll('[data-view]')
-      .forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === mode)));
-    const img = dialog.querySelector('img');
-    img.alt = t(c.name) + ' · ' + views[mode];
-    img.src = shot(c, mode);
-  }
-  dialog.querySelector('.tools').addEventListener('keydown', (e) => {
-    if (!e.target.matches('[data-view]') || !['ArrowRight', 'ArrowLeft'].includes(e.key)) return;
-    const tabs = [...dialog.querySelectorAll('[data-view]')];
-    const next =
-      tabs[(tabs.indexOf(e.target) + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
-    next.focus();
-    next.click();
-  });
-  view(innerWidth < 620 ? 'mobile' : 'desktop');
-  dialog.querySelectorAll('[data-view]').forEach((b) => (b.onclick = () => view(b.dataset.view)));
-  dialog.querySelector('[data-dismiss]').onclick = () => dialog.close();
-  dialog.showModal();
-  dialog.scrollTop = 0;
-}
-dialog.onclick = (e) => {
-  if (e.target === dialog) dialog.close();
-};
-document
-  .querySelectorAll('[data-case],[data-key]')
-  .forEach((b) => (b.onclick = () => preview(b.dataset.case || b.dataset.key)));
-const timeFormat = new Intl.DateTimeFormat('uk-UA', {
-  timeZone: 'Europe/Kyiv',
-  hour: '2-digit',
-  minute: '2-digit',
-});
-const tick = () => (document.querySelector('time').textContent = timeFormat.format(new Date()));
+activate(0);
+const stepWatch = new IntersectionObserver((entries) => entries.forEach((e) => e.isIntersecting && activate(e.target.dataset.step)), { rootMargin: '-45% 0px -45% 0px' });
+steps.forEach((s) => stepWatch.observe(s));
+
+// Footer clock in Kyiv time
+const clock = document.querySelector('[data-clock]');
+const tick = () => (clock.textContent = new Intl.DateTimeFormat('uk-UA', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Kyiv' }).format(new Date()));
 tick();
-setInterval(tick, 20000);
+setInterval(tick, 20_000);
+
+initUI();
+langSwitch();
+initMotion();
+
+// The WebGL blob loads after everything else, and only where it can run smoothly
+const canvas = document.querySelector('[data-blob]');
+if (!reduced && canvas && window.WebGLRenderingContext) {
+  const load = () => import('./blob.js').then((m) => m.mountBlob(canvas)).catch(() => {});
+  if ('requestIdleCallback' in window) requestIdleCallback(load, { timeout: 1500 });
+  else setTimeout(load, 600);
+}
+
+if (!reduced) {
+  gsap.to('.hero-line', { opacity: 1, y: 0, duration: 1.3, ease: 'expo.out', stagger: 0.12, delay: 0.15 });
+  gsap.to('.hero-in', { opacity: 1, y: 0, duration: 1.2, ease: 'expo.out', stagger: 0.12, delay: 0.45 });
+  gsap.from('.fan .phone', { yPercent: 40, opacity: 0, duration: 1.6, ease: 'expo.out', stagger: { each: 0.08, from: 'center' }, delay: 0.7 });
+  // the about statement lights up word by word as it scrolls past
+  const words = document.querySelectorAll('.statement > *');
+  gsap.fromTo(words, { opacity: 0.14 }, { opacity: 1, stagger: 0.1, ease: 'none', scrollTrigger: { trigger: '.statement', start: 'top 80%', end: 'bottom 50%', scrub: true } });
+  window.addEventListener('load', () => ScrollTrigger.refresh());
+} else {
+  document.querySelectorAll('.hero-in, .hero-line').forEach((el) => (el.style.opacity = 1));
+}

@@ -5,17 +5,233 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Андрій Левченко · Сайти і Telegram-боти для малого бізнесу</title>
     <meta name="description" content="Фронтенд-розробник з України. Роблю сайти і Telegram-ботів для магазинів, кавʼярень, клінік і виробників. Лендінг за 1–2 тижні." />
-    <meta name="theme-color" content="#f6f6f2" />
+    <meta name="theme-color" content="#f4f4f1" />
     <meta property="og:title" content="Андрій Левченко · Сайти для малого бізнесу" />
     <meta property="og:description" content="Лендінги, сайти із записом і Telegram-боти від однієї людини." />
-    <meta property="og:image" content="https://andriiafanasiev.github.io/portfolio/portfolio-cover.jpg" />
+    <meta property="og:image" content="https://andriiafanasiev.github.io/portfolio/shots/pinka-desktop.webp" />
     <link rel="icon" href="./favicon.png" type="image/png" />
     <link rel="apple-touch-icon" href="./favicon.png" />
-    <script type="module" src="./src/main.js"></script>
-    <link rel="stylesheet" href="/fonts/fonts.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600&family=Golos+Text:wght@400;500&family=Noto+Serif+Display:wght@400&display=swap" rel="stylesheet" />
+    <script>document.documentElement.classList.add('js', 'i18n-pending'); setTimeout(() => document.documentElement.classList.remove('i18n-pending'), 1500)</script>
+    <script type="module" src="/src/main.js"></script>
   </head>
-  <body>
-    <div id="page"></div>
-    <noscript><style>.switch,.lang,.expand,[data-menu-btn]{display:none}.art{pointer-events:none}</style></noscript>
+  <body class="bg-paper font-sans text-ink antialiased">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-white" data-t="skip">Skip to content</a>
+
+    <!-- Floating glass navigation -->
+    <header data-header class="fixed inset-x-0 top-3 z-50 px-3">
+      <div class="nav-pill mx-auto flex h-14 max-w-[1440px] items-center justify-between gap-4 rounded-full pl-2 pr-2 lg:h-[64px] lg:pl-2.5 lg:pr-2.5">
+        <a href="#top" class="flex items-center gap-2.5 pr-2" aria-label="Andrii Levchenko, home" data-t-attr="aria-label:logo.label">
+          <img src="./avatar.webp" alt="" width="40" height="40" class="size-10 rounded-full object-cover" />
+          <span class="hidden font-display text-[15px] font-medium text-white sm:block" data-t="logo.name">Andrii Levchenko</span>
+        </a>
+        <nav class="hidden items-center gap-9 text-[14px] text-white/70 lg:flex" aria-label="Main">
+          <a class="nav-link" href="#about" data-t="nav.about">About</a>
+          <a class="nav-link" href="#services" data-t="nav.services">Services</a>
+          <a class="nav-link" href="#work" data-t="nav.work">Work</a>
+          <a class="nav-link" href="#process" data-t="nav.process">Process</a>
+          <a class="nav-link" href="#faq" data-t="nav.faq">FAQ</a>
+        </nav>
+        <div class="flex items-center gap-2">
+          <div class="lang lang-dark hidden sm:inline-flex" role="group" aria-label="Language"><button type="button" data-lang="uk">UA</button><button type="button" data-lang="en">EN</button></div>
+          <a href="https://t.me/Andyxax" target="_blank" rel="noopener" class="btn btn-white hidden h-10 px-5 text-[13px] md:inline-flex" data-magnetic><svg class="size-4" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.5 4.3 18.3 19.4c-.2 1-.9 1.3-1.7.8l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.1 13.3l-4.7-1.5c-1-.3-1-1 .2-1.5L20.1 3c.9-.3 1.6.2 1.4 1.3z"/></svg><span data-t="cta.tgShort">Message me</span></a>
+          <button type="button" data-menu-btn aria-expanded="false" aria-controls="menu-panel" aria-label="Open menu" class="grid size-10 place-items-center rounded-full bg-white text-ink lg:hidden">
+            <span class="grid gap-[5px]"><span class="bar block h-0.5 w-4 bg-current"></span><span class="bar block h-0.5 w-4 bg-current"></span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div id="menu-panel" data-menu class="fixed inset-0 z-40 flex flex-col justify-between bg-night px-6 pb-10 pt-28 text-white lg:hidden">
+      <nav class="grid gap-2 font-display text-[2.6rem] font-medium leading-[1.1] tracking-[-0.04em]" aria-label="Mobile">
+        <span class="overflow-hidden"><a data-menu-item class="block" href="#about" data-t="nav.about">About</a></span>
+        <span class="overflow-hidden"><a data-menu-item class="block" href="#services" data-t="nav.services">Services</a></span>
+        <span class="overflow-hidden"><a data-menu-item class="block" href="#work" data-t="nav.work">Work</a></span>
+        <span class="overflow-hidden"><a data-menu-item class="block" href="#process" data-t="nav.process">Process</a></span>
+        <span class="overflow-hidden"><a data-menu-item class="block" href="#faq" data-t="nav.faq">FAQ</a></span>
+      </nav>
+      <div class="grid gap-5">
+        <a href="https://t.me/Andyxax" target="_blank" rel="noopener" class="btn btn-white justify-center" data-t="cta.tg">Message me on Telegram</a>
+        <div class="flex items-center justify-between text-sm text-white/60"><a href="tel:+380964309302">+380 96 430 93 02</a><div class="lang lang-dark" role="group" aria-label="Language"><button type="button" data-lang="uk">UA</button><button type="button" data-lang="en">EN</button></div></div>
+      </div>
+    </div>
+
+    <main id="main">
+      <!-- Hero -->
+      <section id="top" class="px-3 pb-6 pt-28 lg:pt-36" aria-labelledby="hero-title">
+        <div class="mx-auto grid max-w-[1400px] grid-cols-1 gap-10 px-3 lg:grid-cols-12 lg:items-end lg:px-8">
+          <h1 id="hero-title" class="hero-title lg:col-span-8" data-t="hero.title"><span class="hero-line">Websites that</span> <em class="grad hero-line">bring in clients</em></h1>
+          <div class="hero-in lg:col-span-4 lg:pb-4">
+            <p class="text-[17px] leading-relaxed text-ink/65" data-t="hero.lead">I'm Andrii Levchenko, I design and build websites and Telegram bots for small businesses. One person from the first sketch to launch, and an exact price the day you write.</p>
+            <div class="mt-7 flex flex-wrap items-center gap-3">
+              <a href="https://t.me/Andyxax" target="_blank" rel="noopener" class="btn btn-ink" data-magnetic><span data-t="cta.estimate">Get a price</span><span class="btn-dot" aria-hidden="true">↗</span></a>
+              <a href="#work" class="btn btn-line" data-t="cta.work">See the work</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stage: WebGL glass blob with the five sites on phones in front of it -->
+        <div class="stage hero-in relative mx-auto mt-12 max-w-[1440px] overflow-hidden rounded-[36px] lg:mt-16" aria-hidden="true">
+          <div class="stage-glow"></div>
+          <canvas class="blob" data-blob></canvas>
+          <div class="stage-grid"></div>
+          <div class="fan" data-fan></div>
+        </div>
+      </section>
+
+      <!-- Marquee -->
+      <div class="marquee py-8" style="--marquee-speed: 40s" aria-hidden="true">
+        <div class="marquee-track items-center gap-10 pr-10 font-display text-[clamp(1.6rem,3vw,2.6rem)] font-medium tracking-[-0.04em]" data-marquee></div>
+        <div class="marquee-track items-center gap-10 pr-10 font-display text-[clamp(1.6rem,3vw,2.6rem)] font-medium tracking-[-0.04em]" data-marquee></div>
+      </div>
+
+      <!-- About: a statement with the work set into the line -->
+      <section id="about" class="py-20 md:py-32" aria-labelledby="about-title">
+        <div class="mx-auto max-w-[1400px] px-6 lg:px-11">
+          <div class="meta"><span data-t="meta.about1">Andrii Levchenko</span><span data-t="meta.about2">About</span><span data-t="meta.about3">Ukraine, worldwide</span></div>
+          <h2 id="about-title" class="statement mt-14 md:mt-20">
+            <span data-t="about.1">I build</span>
+            <span class="pill pill-orb" aria-hidden="true"><i></i></span>
+            <span data-t="about.2">websites that</span>
+            <em class="grad" data-t="about.3">sell,</em>
+            <span class="pill pill-mesh" aria-hidden="true"></span>
+            <span data-t="about.4">not just</span>
+            <span class="pill pill-ribs" aria-hidden="true"></span>
+            <span data-t="about.5">look good</span>
+          </h2>
+          <div class="mt-16 grid grid-cols-1 gap-10 border-t border-ink/10 pt-10 md:grid-cols-3">
+            <div><p class="fact-v" data-t="fact.1v">1–2 weeks</p><p class="mt-3 text-ink/60" data-t="fact.1">for a landing page, from the first message to launch</p></div>
+            <div><p class="fact-v" data-t="fact.2v">Same day</p><p class="mt-3 text-ink/60" data-t="fact.2">you get an exact price, fixed before the work starts</p></div>
+            <div><p class="fact-v" data-t="fact.3v">1 month</p><p class="mt-3 text-ink/60" data-t="fact.3">of free edits after launch: texts, photos, prices</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Services and prices -->
+      <section id="services" class="pb-20 md:pb-32" aria-labelledby="services-title">
+        <div class="mx-auto max-w-[1400px] px-6 lg:px-11">
+          <div class="meta"><span data-t="meta.services1">Services</span><span data-t="meta.services2">4 formats</span><span data-t="meta.services3">Turnkey</span></div>
+          <div class="mt-14 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
+            <h2 id="services-title" data-split class="section-title lg:col-span-7" data-t="services.title">What I build <em class="grad">and for how much</em></h2>
+            <p class="max-w-sm text-ink/60 lg:col-span-4 lg:col-start-9" data-t="services.lead">You talk directly to the person who designs and codes your site. No managers, no agency markup. 50% to start, 50% after launch.</p>
+          </div>
+          <div class="mt-14 border-t border-ink/10" data-services></div>
+        </div>
+      </section>
+
+      <!-- Work -->
+      <section id="work" class="pb-20 md:pb-32" aria-labelledby="work-title">
+        <div class="mx-auto max-w-[1400px] px-6 lg:px-11">
+          <div class="meta"><span data-t="meta.work1">Portfolio</span><span data-t="meta.work2">Selected work</span><span>2026</span></div>
+          <div class="mt-14 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
+            <h2 id="work-title" data-split class="section-title lg:col-span-7" data-t="work.title">Selected <em class="grad">work</em></h2>
+            <div class="flex items-end justify-between gap-6 lg:col-span-4 lg:col-start-9">
+              <p class="max-w-xs text-ink/60" data-t="work.lead">Concept sites for fictional local businesses. Every one is live, open it on your phone.</p>
+              <div class="hidden shrink-0 gap-2 md:flex">
+                <button type="button" class="round-btn" data-work-prev aria-label="Previous project" data-t-attr="aria-label:work.prev">←</button>
+                <button type="button" class="round-btn" data-work-next aria-label="Next project" data-t-attr="aria-label:work.next">→</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="work-track mt-12" data-work-track></div>
+        <p class="mt-12 flex items-center justify-center"><a href="https://t.me/Andyxax" target="_blank" rel="noopener" class="want"><span data-t="work.want">I want one like this</span><span class="btn-dot btn-dot-ink" aria-hidden="true">↗</span></a></p>
+      </section>
+
+      <!-- Process: dark, the active step sharp and the rest blurred -->
+      <section id="process" class="bg-night py-24 text-white md:py-36" aria-labelledby="process-title">
+        <div class="mx-auto max-w-[1400px] px-6 lg:px-11">
+          <div class="meta meta-dark"><span data-t="meta.process1">Process</span><span data-t="meta.process2">4 steps</span><span data-t="meta.process3">Scroll</span></div>
+          <h2 id="process-title" data-split class="section-title mx-auto mt-14 max-w-5xl text-center" data-t="process.title">From the first message <em class="grad">to launch</em></h2>
+          <div class="mt-20 grid grid-cols-1 gap-16 lg:grid-cols-12 lg:gap-8">
+            <ol class="grid gap-20 lg:col-span-5 lg:gap-[30vh] lg:py-[16vh]" data-steps>
+              <li class="step" data-step="0"><p class="step-n"><em class="grad">01</em><span data-t="process.n">step</span></p><h3 class="step-title" data-t="process.s1">Short chat</h3><p class="step-text" data-t="process.t1">You tell me on Telegram what your business does. I ask a few questions and name the exact price and dates the same day.</p><ul class="step-tags" data-t="process.g1"><li>Price the same day</li><li>Fixed before start</li></ul></li>
+              <li class="step" data-step="1"><p class="step-n"><em class="grad">02</em><span data-t="process.n">step</span></p><h3 class="step-title" data-t="process.s2">Design</h3><p class="step-text" data-t="process.t2">I design the home page for a phone and a laptop. We adjust it until you like it, then I design the rest.</p><ul class="step-tags" data-t="process.g2"><li>Phone first</li><li>Your colours and photos</li></ul></li>
+              <li class="step" data-step="2"><p class="step-n"><em class="grad">03</em><span data-t="process.n">step</span></p><h3 class="step-title" data-t="process.s3">Build</h3><p class="step-text" data-t="process.t3">I code the site with animations, booking, a cart or a calculator, and send requests to your Telegram. You follow progress on a live link.</p><ul class="step-tags" data-t="process.g3"><li>Live preview link</li><li>Requests to Telegram</li></ul></li>
+              <li class="step" data-step="3"><p class="step-n"><em class="grad">04</em><span data-t="process.n">step</span></p><h3 class="step-title" data-t="process.s4">Launch and support</h3><p class="step-text" data-t="process.t4">I connect your domain and check every form. For the first month I change texts, photos and prices for free.</p><ul class="step-tags" data-t="process.g4"><li>Domain and hosting</li><li>1 month of free edits</li></ul></li>
+            </ol>
+            <div class="hidden lg:col-span-6 lg:col-start-7 lg:block">
+              <div class="sticky top-[14vh] h-[72vh]" data-step-visuals>
+                <div class="vis vis-chat is-active" data-vis="0">
+                  <div class="bubble bubble-in" data-t="vis.chat1">Hi! I need a website for my cleaning company</div>
+                  <div class="bubble bubble-out" data-t="vis.chat2">Hi! What should people do on it: call, book or get a price?</div>
+                  <div class="bubble bubble-in" data-t="vis.chat3">Get a price and leave a request</div>
+                  <div class="bubble bubble-out" data-t="vis.chat4">Got it. Landing page with a calculator: 8 000 ₴, 10 days</div>
+                </div>
+                <div class="vis vis-wire" data-vis="1">
+                  <div class="wire-phone"><i class="w-nav"></i><i class="w-h1"></i><i class="w-h1 short"></i><i class="w-btn"></i><i class="w-img"></i><i class="w-row"></i><i class="w-row"></i></div>
+                  <div class="wire-swatch"><i style="background:#3048ff"></i><i style="background:#8b5cff"></i><i style="background:#ff6ad5"></i><i style="background:#f4f4f1"></i></div>
+                </div>
+                <div class="vis vis-code" data-vis="2">
+                  <pre aria-hidden="true"><span class="c">// calculator.js</span>
+<span class="k">const</span> price = base
+  + area * <span class="n">perSqm</span>
+  + extras.<span class="f">reduce</span>(sum, <span class="n">0</span>)
+
+<span class="k">await</span> <span class="f">sendToTelegram</span>({
+  name, phone, price,
+})</pre>
+                </div>
+                <div class="vis vis-launch" data-vis="3">
+                  <div class="launch-card"><span class="chip-ico"><svg viewBox="0 0 24 24" class="size-5"><path fill="currentColor" d="M21.5 4.3 18.3 19.4c-.2 1-.9 1.3-1.7.8l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.1 13.3l-4.7-1.5c-1-.3-1-1 .2-1.5L20.1 3c.9-.3 1.6.2 1.4 1.3z"/></svg></span><div><b data-t="vis.l1">New request</b><p data-t="vis.l2">Iryna, deep clean, 64 m²<br />Total: 3 150 ₴</p></div></div>
+                  <div class="launch-badge"><span class="chip-dot"></span><span data-t="vis.l3">Site is live</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq" class="py-24 md:py-32" aria-labelledby="faq-title">
+        <div class="mx-auto grid max-w-[1400px] grid-cols-1 gap-12 px-6 lg:grid-cols-12 lg:px-11">
+          <div class="lg:col-span-5">
+            <div class="meta meta-short"><span data-t="meta.faq">FAQ</span><span>05</span></div>
+            <h2 id="faq-title" data-split class="section-title mt-10" data-t="faq.title">Questions <em class="grad">before we start</em></h2>
+            <p class="mt-6 max-w-sm text-ink/60" data-t="faq.lead">Didn't find yours? Write to me, I answer the same day.</p>
+          </div>
+          <div class="lg:col-span-7" data-accordion>
+            <div class="faq-item"><h3><button type="button" aria-expanded="false" aria-controls="f1"><span class="faq-n">01</span><span class="grow" data-t="faq.q1">What do I need to prepare?</span><span class="acc-icon" aria-hidden="true">+</span></button></h3><div id="f1" class="acc-region"><div><p class="faq-a" data-t="faq.a1">Your logo if you have one, a few photos of your place or work, and a list of services with prices. I'll help with the texts.</p></div></div></div>
+            <div class="faq-item"><h3><button type="button" aria-expanded="false" aria-controls="f2"><span class="faq-n">02</span><span class="grow" data-t="faq.q2">How much do a domain and hosting cost?</span><span class="acc-icon" aria-hidden="true">+</span></button></h3><div id="f2" class="acc-region"><div><p class="faq-a" data-t="faq.a2">A domain is usually $10–20 a year. Hosting for sites like these is often free.</p></div></div></div>
+            <div class="faq-item"><h3><button type="button" aria-expanded="false" aria-controls="f3"><span class="faq-n">03</span><span class="grow" data-t="faq.q3">Can I change things myself later?</span><span class="acc-icon" aria-hidden="true">+</span></button></h3><div id="f3" class="acc-region"><div><p class="faq-a" data-t="faq.a3">Yes. The first month of edits is free, after that we agree on a price, or I show you how to change texts yourself.</p></div></div></div>
+            <div class="faq-item"><h3><button type="button" aria-expanded="false" aria-controls="f4"><span class="faq-n">04</span><span class="grow" data-t="faq.q4">Do you work with clients outside Ukraine?</span><span class="acc-icon" aria-hidden="true">+</span></button></h3><div id="f4" class="acc-region"><div><p class="faq-a" data-t="faq.a4">Yes. Everything happens online, the site can be in English, Ukrainian or both, with a language switch.</p></div></div></div>
+            <div class="faq-item"><h3><button type="button" aria-expanded="false" aria-controls="f5"><span class="faq-n">05</span><span class="grow" data-t="faq.q5">Do you make Telegram bots too?</span><span class="acc-icon" aria-hidden="true">+</span></button></h3><div id="f5" class="acc-region"><div><p class="faq-a" data-t="faq.a5">Yes: client booking, visit reminders, answers to common questions. They can come together with the site.</p></div></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact" class="px-3 pb-3" aria-labelledby="contact-title">
+        <div class="cta relative mx-auto max-w-[1440px] overflow-hidden rounded-[36px] bg-night px-6 py-20 text-white md:px-14 md:py-28">
+          <div class="cta-glow" aria-hidden="true"></div>
+          <div class="relative grid grid-cols-1 gap-14 lg:grid-cols-12">
+            <div class="lg:col-span-7">
+              <h2 id="contact-title" data-split class="section-title" data-t="contact.title">Tell me about your idea, <em class="grad">I'll price it today</em></h2>
+              <div class="mt-10 flex flex-wrap items-center gap-5">
+                <img src="./avatar.webp" alt="Andrii Levchenko" data-t-attr="alt:logo.name" width="64" height="64" class="size-16 rounded-full object-cover ring-2 ring-white/20" loading="lazy" />
+                <a href="https://t.me/Andyxax" target="_blank" rel="noopener" class="btn btn-white" data-magnetic><span data-t="cta.tg">Message me on Telegram</span><span class="btn-dot btn-dot-ink" aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+            <ul class="grid content-end gap-1 lg:col-span-4 lg:col-start-9">
+              <li><a class="contact-row" href="https://t.me/Andyxax" target="_blank" rel="noopener"><span>Telegram</span><span>@Andyxax</span></a></li>
+              <li><a class="contact-row" href="tel:+380964309302"><span data-t="contact.phone">Phone</span><span>+380 96 430 93 02</span></a></li>
+              <li><a class="contact-row" href="https://www.threads.net/@pechenkoandrii" target="_blank" rel="noopener"><span>Threads</span><span>@pechenkoandrii</span></a></li>
+              <li><a class="contact-row" href="https://github.com/andriiafanasiev" target="_blank" rel="noopener"><span>GitHub</span><span>andriiafanasiev</span></a></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="mx-auto flex max-w-[1400px] flex-col gap-4 px-6 py-8 text-sm text-ink/55 md:flex-row md:items-center md:justify-between lg:px-11">
+      <p>© <span data-year>2026</span> <span data-t="logo.name">Andrii Levchenko</span>. <span data-t="footer.note">The sites above are demo projects for fictional businesses, photos on them from Unsplash.</span></p>
+      <div class="flex items-center gap-5"><span class="flex items-center gap-2"><span class="chip-dot"></span><span data-t="footer.where">Ukraine</span><time data-clock>--:--</time></span><div class="lang" role="group" aria-label="Language"><button type="button" data-lang="uk">UA</button><button type="button" data-lang="en">EN</button></div></div>
+    </footer>
+
+    <div data-sticky-cta="#contact" class="fixed inset-x-4 bottom-4 z-40 md:hidden">
+      <a href="https://t.me/Andyxax" target="_blank" rel="noopener" class="btn btn-ink w-full justify-center shadow-[0_20px_40px_-12px_rgba(12,12,16,.5)]" data-t="cta.tg">Message me on Telegram</a>
+    </div>
   </body>
 </html>
