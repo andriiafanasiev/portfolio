@@ -39,7 +39,7 @@ for (const [name, site, section, device, local, session] of SHOTS) {
   await page.goto(`${BASE}/${site}${site.includes('.html') ? '' : '/'}?lang=en&v=${Date.now()}`, { waitUntil: 'networkidle' });
   await page.evaluate(() => document.fonts.ready);
   // the hero photo is the first thing in every shot: wait until it is decoded, not just requested
-  await page.evaluate(() => Promise.all([...document.querySelectorAll('img[fetchpriority="high"]')].map((i) => i.decode().catch(() => {}))));
+  await page.evaluate(() => Promise.race([new Promise((r) => setTimeout(r, 6000)), Promise.all([...document.querySelectorAll('img[fetchpriority="high"], .opening img')].map((i) => i.decode().catch(() => {})))]));
   if (section) {
     await page.evaluate((id) => window.scrollTo(0, document.querySelector(id).getBoundingClientRect().top + scrollY), section);
     await page.waitForTimeout(800);
